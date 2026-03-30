@@ -1,9 +1,9 @@
-# CLAUDE.md — Sparkflow Landing Page
+# CLAUDE.md — Sparkflow Automatisations
 
 ## Projet
 
-Landing page B2B pour **Sparkflow**, agence de generation de leads B2B automatisee.
-Depot GitHub prive : `Guilou001/Sparkflow-Landing` | Branche principale : `main`
+Landing page pour **Sparkflow**, agence d'automatisation sur mesure et integration IA.
+Depot GitHub public : `Guilou001/SparkFlow-Automatisations` | Branche principale : `main`
 
 ## Deploiement — REGLE OBLIGATOIRE
 
@@ -17,6 +17,7 @@ git push origin main
 ```
 
 Ne jamais regrouper plusieurs modifications sans push. Un changement = un commit + push.
+Cela garantit que Vercel deploie automatiquement chaque modification.
 
 ## Stack technique
 
@@ -35,50 +36,58 @@ Ne jamais regrouper plusieurs modifications sans push. Un changement = un commit
 ## Commandes
 
 ```bash
-npm run dev      # Serveur de dev (Vite)
+npm run dev      # Serveur de dev (smart: verifie port, tue zombies, fallback auto)
+npm run dev:raw  # Vite brut sans vérifications
 npm run build    # TypeScript check + build production (tsc -b && vite build)
 npm run lint     # ESLint
 npm run preview  # Preview du build de production
 ```
 
+### Serveur de dev (scripts/dev.mjs)
+
+Le script `npm run dev` fait automatiquement :
+1. Verifie si le port 5174 est libre
+2. Si occupe par un process zombie Vite/Node → le tue proprement (SIGTERM puis SIGKILL)
+3. Si occupe par un autre process → essaye le port suivant (5175, 5176...)
+4. Lance Vite sur le port libre trouve
+5. Intercepte SIGINT/SIGTERM pour un shutdown propre sans zombies
+
+Port par defaut : **5174** (pour eviter les collisions avec le port Vite standard 5173)
+
 ## Architecture
 
-SPA React avec routage par etat (`view` dans App.tsx). Pas de React Router.
+SPA React avec React Router. Routes : `/`, `/roi`, `/automations`, `/training`, `/blog`, `/legal`, `/privacy`.
 
 ```
 src/
-  App.tsx              # Routeur principal (state view + lang)
+  App.tsx              # Routeur principal (React Router + lang + SEO)
   main.tsx             # Point d'entree React
   index.css            # Theme Tailwind v4 (variables CSS)
   components/
     Navbar.tsx          # Navigation sticky + menu mobile + toggle langue
-    Hero.tsx            # Section hero avec stats
+    Hero.tsx            # Section hero avec stats automatisation
     SocialProof.tsx     # Bandeau logos clients (marquee)
-    Comparison.tsx      # Tableau comparatif
-    Pipeline.tsx        # Funnel interactif en 4 etapes
-    ClientRoadmap.tsx   # Parcours client timeline
-    Offers.tsx          # Grille tarifaire (3 plans, multi-devise, toggle mensuel/annuel)
+    Comparison.tsx      # 6 differenciateurs automatisation
+    Pipeline.tsx        # Pipeline d'automatisation en 4 etapes + funnel impact
+    ClientRoadmap.tsx   # Parcours client 5 semaines (timeline interactive)
+    Offers.tsx          # Grille tarifaire (Starter 750€, Business 1450€, Enterprise)
     Features.tsx        # Differenciateurs
     Founder.tsx         # Bio fondateur
-    Testimonials.tsx    # Temoignages clients
-    FAQ.tsx             # Accordeon FAQ
+    Testimonials.tsx    # Temoignages clients automatisation
+    FAQ.tsx             # Accordeon FAQ automatisation
     Footer.tsx          # Footer + CTA
-    ROICalculator.tsx   # Calculateur ROI interactif (sliders)
-    TechStack.tsx       # Automatisations + etudes de cas avec filtrage
-    Training.tsx        # Offre formation IA & Sales
+    ROICalculator.tsx   # Calculateur ROI automatisation (heures economisees)
+    TechStack.tsx       # 9 etudes de cas avec filtrage par categorie
+    Training.tsx        # Formations IA & Automatisation
     Blog.tsx            # Articles
+    CalBooking.tsx      # Reservation Cal.com
     LegalNotice.tsx     # Mentions legales
     PrivacyPolicy.tsx   # Politique de confidentialite
-public/                 # Images statiques (logos, phases, profil)
+scripts/
+  dev.mjs              # Smart dev server (port check + zombie killer)
+  prerender-meta.mjs   # Pre-rendu SEO des meta tags par route
+public/                # Images statiques (logos, phases, profil)
 ```
-
-### Routage (App.tsx)
-
-```typescript
-type View = 'home' | 'roi' | 'automations' | 'training' | 'blog' | 'legal' | 'privacy';
-```
-
-La navigation se fait via `setView()`. Les ancres (#services, #methode, #offres, #faq) declenchent un scroll smooth sur la page home.
 
 ## Patterns et conventions
 
@@ -130,9 +139,9 @@ Classes Tailwind correspondantes : `text-spark`, `bg-navy`, `text-text-muted`, e
 ### Composants interactifs
 
 - **Offers.tsx** : Switcher devise (EUR/USD/CAD) avec taux de conversion + toggle mensuel/annuel (-20%)
-- **ROICalculator.tsx** : Sliders avec calcul en temps reel
-- **Pipeline.tsx** : Cartes expandables + funnel visuel
-- **TechStack.tsx** : Filtrage par categorie + modales d'etudes de cas
+- **ROICalculator.tsx** : Sliders avec calcul ROI basé sur heures économisées
+- **Pipeline.tsx** : Pipeline automatisation en 4 étapes + funnel impact
+- **TechStack.tsx** : 9 etudes de cas avec filtrage par categorie (Sales, Marketing, HR, Finance, Operations)
 
 ## Regles de code
 
