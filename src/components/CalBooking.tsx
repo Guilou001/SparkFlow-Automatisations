@@ -1,0 +1,53 @@
+import { motion } from 'framer-motion';
+import type { Lang } from '../App';
+
+const content = {
+  FR: {
+    title: 'Reservez votre appel decouverte',
+    subtitle:
+      'Choisissez un creneau qui vous convient. En 30 minutes, on analyse ensemble votre processus de prospection et on identifie les leviers de croissance.',
+  },
+  EN: {
+    title: 'Book your discovery call',
+    subtitle:
+      'Pick a time that works for you. In 30 minutes, we analyze your prospecting process together and identify growth levers.',
+  },
+};
+
+export default function CalBooking({ lang }: { lang: Lang }) {
+  const t = content[lang];
+
+  return (
+    <section id="booking" className="py-24 lg:py-32 px-6 bg-surface">
+      <div className="max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
+            {t.title}
+          </h2>
+          <p className="text-text-muted text-lg max-w-2xl mx-auto">{t.subtitle}</p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="rounded-2xl overflow-hidden border border-border bg-white shadow-sm"
+        >
+          <iframe
+            src={`https://cal.com/guillaume-vaudescal-djxmnj?embed=true&layout=month_view&theme=light&lang=${lang === 'FR' ? 'fr' : 'en'}`}
+            title={lang === 'FR' ? 'Calendrier de reservation' : 'Booking calendar'}
+            className="w-full border-0"
+            style={{ height: '680px', minHeight: '680px' }}
+            loading="lazy"
+          />
+        </motion.div>
+      </div>
+    </section>
+  );
+}

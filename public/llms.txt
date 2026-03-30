@@ -1,0 +1,38 @@
+# Sparkflow
+
+> Agence de generation de leads B2B automatisee basee au Quebec, Canada. Fondee par Guillaume Vaudescal.
+
+## Ce que fait Sparkflow
+
+Sparkflow construit des systemes de prospection B2B automatises pour les entreprises qui veulent remplir leur agenda de rendez-vous qualifies. L'approche combine l'IA, l'automatisation (n8n, Lemlist, Apollo.io) et le copywriting strategique pour generer des leads qualifies de maniere previsible.
+
+## Services
+
+- Prospection outbound automatisee : campagnes email et LinkedIn multicanales sur mesure
+- Configuration technique complete : domaines, SPF/DKIM/DMARC, warm-up, rotation
+- Optimisation data-driven : A/B testing continu, scoring predictif, analyse de reponses
+- Formation IA et Sales : formations pour equipes commerciales sur l'IA et la prospection
+
+## Offres
+
+- Explorer : audit et strategie de prospection (done with you)
+- Growth : campagnes automatisees hybrides (done for you + done with you)
+- Scale : externalisation complete de la prospection (full done for you)
+
+## Expertise
+
+- Cold email et delivrabilite (SPF, DKIM, DMARC, warm-up)
+- Automatisation avec n8n, Lemlist, Apollo.io
+- Personnalisation IA avec Claude (Anthropic)
+- Prospection multicanale : email + LinkedIn + telephone
+- Ciblage ICP et scoring predictif
+
+## Fondateur
+
+Guillaume Vaudescal, Master en economie et finance de l'Universite Paris-Dauphine. Specialiste en generation de leads B2B et automatisation commerciale.
+
+## Contact
+
+- Email : vaudescal.guillaumepro@gmail.com
+- Site : https://sparkflow-landing.vercel.app/
+- Localisation : Quebec, Canada
