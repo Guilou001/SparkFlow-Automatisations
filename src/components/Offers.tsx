@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Zap, Users, Rocket } from 'lucide-react';
+import { ArrowRight, Check, Zap, Users, Rocket, Shield, TrendingUp, Handshake } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Lang } from '../App';
 
@@ -11,7 +11,7 @@ const currencyConfig: Record<Currency, { symbol: string; label: string; rate: nu
   CAD: { symbol: 'C$', label: 'CAD', rate: 1.47 },
 };
 
-interface Tier {
+interface BuildTier {
   name: string;
   tagline: string;
   description: string;
@@ -22,187 +22,305 @@ interface Tier {
   outcome: string;
   cta: string;
   popular?: boolean;
-  price: number | null;
-  priceLabel?: string;
+  price: number;
+}
+
+interface RetainerTier {
+  name: string;
+  description: string;
+  icon: typeof Shield;
+  features: string[];
+  cta: string;
+  popular?: boolean;
+  price: number;
 }
 
 const content = {
   FR: {
     eyebrow: 'NOS OFFRES',
     title: 'Choisissez votre formule d\'automatisation',
-    subtitle: 'Trois formules conçues pour automatiser vos processus, de la première intégration à la transformation digitale complète.',
+    subtitle: 'Du diagnostic gratuit au retainer mensuel, un parcours complet pour automatiser votre entreprise.',
     valueLabel: 'Ce que vous obtenez',
     effortLabel: 'Votre implication',
-    timelineLabel: 'Premiers résultats',
+    timelineLabel: 'Délai de livraison',
     popularBadge: 'Le plus populaire',
+    oneTimePrice: 'projet unique',
     perMonth: '/mois',
-    guarantee: 'Garantie Satisfaction : un point de validation est prévu à chaque étape. Si le résultat ne correspond pas à vos attentes, nous ajustons sans frais supplémentaires jusqu\'à votre satisfaction.',
-    tiers: [
+    guarantee: 'Garantie Satisfaction : un point de validation est prévu à chaque étape. Si le résultat ne correspond pas à vos attentes, nous ajustons sans frais supplémentaires.',
+
+    // Phase 0
+    phase0Eyebrow: 'PHASE 0',
+    phase0Title: 'Diagnostic Automation (gratuit)',
+    phase0Description: 'Un appel de 30 à 45 min suivi d\'un mini rapport (Loom ou document d\'une page) qui couvre le mapping de 2 à 3 processus répétitifs identifiés chez vous, une estimation du temps et de l\'argent perdu sur ces tâches manuelles, et une recommandation de priorité d\'automatisation.',
+    phase0Cta: 'Réserver mon diagnostic gratuit',
+
+    // Phase 1
+    phase1Eyebrow: 'PHASE 1',
+    phase1Title: 'Le Build',
+    phase1Subtitle: 'Votre projet d\'automatisation, livré clé en main. Prix unique par projet.',
+
+    buildTiers: [
       {
-        name: 'Starter Automation',
-        tagline: 'Collaborative — vous participez au design',
-        description: 'L\'essentiel pour démarrer avec l\'automatisation. Nous auditons vos processus et mettons en place vos premiers workflows automatisés.',
+        name: 'Essentials',
+        tagline: 'Votre première automatisation, livrée clé en main',
+        description: 'Une automatisation n8n simple à moyenne (5 à 15 nœuds), connectant 2 à 3 de vos outils. Setup, test et session de passation inclus.',
         icon: Users,
-        effort: 'Collaborative — vous participez au design',
-        timeline: '2-3 semaines',
+        effort: '1 à 2 réunions de cadrage',
+        timeline: '3 à 5 jours',
         features: [
-          'Audit de vos processus existants',
-          'Jusqu\'à 2 workflows automatisés',
-          'Intégration avec vos outils (CRM, email, etc.)',
+          '1 workflow n8n (5 à 15 nœuds)',
+          'Connexion de 2 à 3 outils (CRM, email, Slack...)',
           'Configuration et tests complets',
-          'Documentation technique',
-          'Support par email pendant 1 mois',
+          'Session de passation de 30 min',
+          'Documentation du workflow',
         ],
-        outcome: 'Vos premières automatisations en production en moins de 3 semaines',
-        cta: 'Démarrer avec Starter',
+        outcome: 'Exemple : onboarding client automatisé, leads routés du formulaire vers le CRM avec notification Slack, factures générées automatiquement',
+        cta: 'Démarrer avec Essentials',
         popular: false,
-        price: 750,
+        price: 1500,
       },
       {
-        name: 'Business Automation',
-        tagline: 'Minimale — 30 min/semaine de suivi',
-        description: 'La formule complète pour automatiser vos processus clés avec l\'IA. Nous construisons, testons et optimisons vos workflows de bout en bout.',
+        name: 'Pro',
+        tagline: 'Plusieurs workflows intelligents avec IA intégrée',
+        description: '2 à 3 workflows n8n interconnectés, complexité moyenne à élevée (15 à 40 nœuds), avec intégration IA via Claude pour la classification, l\'extraction ou la rédaction automatique.',
         icon: Zap,
-        effort: 'Minimale — 30 min/semaine de suivi',
-        timeline: '3-5 semaines',
+        effort: '30 min par semaine de suivi',
+        timeline: '1 à 2 semaines',
         features: [
-          'Tout le plan Starter, plus :',
-          'Jusqu\'à 5 workflows automatisés',
-          'Intégrations avancées multi-outils (API, webhooks)',
-          'Automatisations avec IA intégrée (Claude, GPT)',
-          'Dashboard de monitoring en temps réel',
-          'Formation de votre équipe (2h)',
-          'A/B testing et optimisation des workflows',
-          'Support prioritaire pendant 3 mois',
+          '2 à 3 workflows n8n interconnectés (15 à 40 nœuds)',
+          'Intégration IA via Claude (classification, extraction, rédaction)',
+          'Connexion de 4 à 6 outils avec logique conditionnelle',
+          'Gestion d\'erreurs et monitoring intégrés',
+          'Documentation technique complète',
+          '2 sessions de formation pour votre équipe',
         ],
-        outcome: 'Des processus entièrement automatisés qui vous font gagner 15-20h par semaine',
-        cta: 'Choisir Business',
+        outcome: 'Exemple : traitement automatique de documents entrants avec extraction IA, support client semi automatisé avec réponses pré rédigées, reporting hebdomadaire multi sources',
+        cta: 'Choisir Pro',
         popular: true,
-        price: 1450,
+        price: 3500,
       },
       {
-        name: 'Enterprise / Sur Mesure',
-        tagline: 'Transformation digitale complète',
-        description: 'Une solution d\'automatisation globale pour les entreprises qui veulent transformer leurs opérations à grande échelle, avec des agents IA personnalisés et un accompagnement dédié.',
+        name: 'Scale',
+        tagline: 'Système d\'automatisation complet pour votre entreprise',
+        description: 'Workflows n8n complexes (40+ nœuds), agents IA custom via Claude Code, intégrations API sur mesure, webhooks bidirectionnels et interfaces custom si nécessaire.',
         icon: Rocket,
-        effort: 'Minimale — nous gérons tout',
-        timeline: '4-8 semaines selon complexité',
+        effort: 'Nous gérons tout de bout en bout',
+        timeline: '2 à 4 semaines',
         features: [
-          'Tout le plan Business, plus :',
-          'Workflows illimités',
-          'Architecture d\'automatisation complète multi-départements',
-          'Intégration ERP, CRM, comptabilité, RH',
-          'Agents IA personnalisés (chatbot, vocal, email)',
-          'Développement sur mesure (Python, APIs custom)',
-          'Formation complète de vos équipes (journée entière)',
-          'Support et maintenance 6 mois',
-          'Account manager dédié',
-          'SLA garanti avec temps de réponse < 4h',
+          'Workflows n8n complexes (40+ nœuds) et agents IA custom',
+          'Intégrations API sur mesure et webhooks bidirectionnels',
+          'Dashboards ou interfaces custom si nécessaire',
+          'Documentation complète et détaillée',
+          'Formation d\'équipe (2 à 3 sessions)',
+          '2 semaines de support post lancement incluses',
         ],
-        outcome: 'Une transformation digitale complète avec un ROI mesurable dès le premier mois',
-        cta: 'Demander un devis',
+        outcome: 'Exemple : moteur d\'automatisation end to end pour une opération business complète, agent IA qui traite des emails et escalade intelligemment, système de contenu automatisé avec validation humaine',
+        cta: 'Demander un devis Scale',
         popular: false,
-        price: null,
-        priceLabel: 'Sur devis',
+        price: 7000,
       },
-    ] as Tier[],
+    ] as BuildTier[],
+
+    // Phase 2
+    phase2Eyebrow: 'PHASE 2',
+    phase2Title: 'Le Retainer',
+    phase2Subtitle: 'Un accompagnement mensuel pour maintenir, optimiser et faire évoluer vos automatisations.',
+
+    retainerTiers: [
+      {
+        name: 'Maintenance',
+        description: 'Le filet de sécurité pour vos automatisations',
+        icon: Shield,
+        features: [
+          'Monitoring continu de vos workflows',
+          'Correction des bugs et connexions cassées',
+          'Mises à jour mineures (ajout d\'un champ, modification d\'un trigger)',
+          'Rapport mensuel de performance',
+        ],
+        cta: 'Choisir Maintenance',
+        popular: false,
+        price: 300,
+      },
+      {
+        name: 'Évolution',
+        description: 'Votre automatisation grandit avec vous chaque mois',
+        icon: TrendingUp,
+        features: [
+          'Tout ce qui est dans Maintenance',
+          '1 nouvelle automatisation simple par mois (ou amélioration significative)',
+          'Optimisation continue des workflows IA (prompt tuning, edge cases)',
+          '2h de consulting stratégique mensuel pour identifier les prochaines opportunités',
+        ],
+        cta: 'Choisir Évolution',
+        popular: true,
+        price: 800,
+      },
+      {
+        name: 'Partner',
+        description: 'Votre directeur automation externalisé',
+        icon: Handshake,
+        features: [
+          'Automatisations illimitées (environ 15 à 20h de travail par mois)',
+          'Accès prioritaire et réactivité garantie',
+          'Veille techno proactive avec propositions de nouvelles automatisations',
+          'Revue stratégique bimensuelle',
+        ],
+        cta: 'Devenir Partner',
+        popular: false,
+        price: 2000,
+      },
+    ] as RetainerTier[],
   },
   EN: {
     eyebrow: 'OUR OFFERS',
     title: 'Choose your automation plan',
-    subtitle: 'Three plans designed to automate your processes, from first integration to full digital transformation.',
+    subtitle: 'From free diagnostic to monthly retainer, a complete path to automate your business.',
     valueLabel: 'What you get',
     effortLabel: 'Your involvement',
-    timelineLabel: 'First results',
+    timelineLabel: 'Delivery timeline',
     popularBadge: 'Most popular',
+    oneTimePrice: 'one time project',
     perMonth: '/mo',
-    guarantee: 'Satisfaction Guarantee: a validation checkpoint is scheduled at each stage. If the result doesn\'t meet your expectations, we adjust at no extra cost until you\'re satisfied.',
-    tiers: [
+    guarantee: 'Satisfaction Guarantee: a validation checkpoint is scheduled at each stage. If the result doesn\'t meet your expectations, we adjust at no extra cost.',
+
+    // Phase 0
+    phase0Eyebrow: 'PHASE 0',
+    phase0Title: 'Automation Diagnostic (free)',
+    phase0Description: 'A 30 to 45 min call followed by a mini report (Loom or one page document) covering the mapping of 2 to 3 repetitive processes identified in your business, an estimate of time and money lost on these manual tasks, and a prioritized automation recommendation.',
+    phase0Cta: 'Book my free diagnostic',
+
+    // Phase 1
+    phase1Eyebrow: 'PHASE 1',
+    phase1Title: 'The Build',
+    phase1Subtitle: 'Your automation project, delivered turnkey. One time price per project.',
+
+    buildTiers: [
       {
-        name: 'Starter Automation',
-        tagline: 'Collaborative — you participate in the design',
-        description: 'The essentials to get started with automation. We audit your processes and set up your first automated workflows.',
+        name: 'Essentials',
+        tagline: 'Your first automation, delivered turnkey',
+        description: 'A simple to medium n8n automation (5 to 15 nodes), connecting 2 to 3 of your tools. Setup, testing and handover session included.',
         icon: Users,
-        effort: 'Collaborative — you participate in the design',
-        timeline: '2-3 weeks',
+        effort: '1 to 2 scoping meetings',
+        timeline: '3 to 5 days',
         features: [
-          'Audit of your existing processes',
-          'Up to 2 automated workflows',
-          'Integration with your tools (CRM, email, etc.)',
-          'Complete setup and testing',
-          'Technical documentation',
-          'Email support for 1 month',
+          '1 n8n workflow (5 to 15 nodes)',
+          'Connection of 2 to 3 tools (CRM, email, Slack...)',
+          'Full configuration and testing',
+          '30 min handover session',
+          'Workflow documentation',
         ],
-        outcome: 'Your first automations in production in under 3 weeks',
-        cta: 'Start with Starter',
+        outcome: 'Example: automated client onboarding, leads routed from form to CRM with Slack notification, invoices generated automatically',
+        cta: 'Start with Essentials',
         popular: false,
-        price: 750,
+        price: 1500,
       },
       {
-        name: 'Business Automation',
-        tagline: 'Minimal — 30 min/week check-in',
-        description: 'The complete package to automate your key processes with AI. We build, test, and optimize your workflows end to end.',
+        name: 'Pro',
+        tagline: 'Multiple smart workflows with built in AI',
+        description: '2 to 3 interconnected n8n workflows, medium to high complexity (15 to 40 nodes), with AI integration via Claude for classification, extraction or automatic drafting.',
         icon: Zap,
-        effort: 'Minimal — 30 min/week check-in',
-        timeline: '3-5 weeks',
+        effort: '30 min per week check in',
+        timeline: '1 to 2 weeks',
         features: [
-          'Everything in Starter, plus:',
-          'Up to 5 automated workflows',
-          'Advanced multi-tool integrations (API, webhooks)',
-          'AI-powered automations (Claude, GPT)',
-          'Real-time monitoring dashboard',
-          'Team training (2h)',
-          'A/B testing and workflow optimization',
-          'Priority support for 3 months',
+          '2 to 3 interconnected n8n workflows (15 to 40 nodes)',
+          'AI integration via Claude (classification, extraction, drafting)',
+          'Connection of 4 to 6 tools with conditional logic',
+          'Built in error handling and monitoring',
+          'Complete technical documentation',
+          '2 training sessions for your team',
         ],
-        outcome: 'Fully automated processes saving you 15-20 hours per week',
-        cta: 'Choose Business',
+        outcome: 'Example: automatic processing of incoming documents with AI extraction, semi automated customer support with pre drafted replies, weekly multi source reporting',
+        cta: 'Choose Pro',
         popular: true,
-        price: 1450,
+        price: 3500,
       },
       {
-        name: 'Enterprise / Custom',
-        tagline: 'Full-scale digital transformation',
-        description: 'A comprehensive automation solution for businesses looking to transform their operations at scale, with custom AI agents and dedicated support.',
+        name: 'Scale',
+        tagline: 'Complete automation system for your business',
+        description: 'Complex n8n workflows (40+ nodes), custom AI agents via Claude Code, tailored API integrations, bidirectional webhooks and custom interfaces if needed.',
         icon: Rocket,
-        effort: 'Minimal — we handle everything',
-        timeline: '4-8 weeks depending on complexity',
+        effort: 'We manage everything end to end',
+        timeline: '2 to 4 weeks',
         features: [
-          'Everything in Business, plus:',
-          'Unlimited workflows',
-          'Complete multi-department automation architecture',
-          'ERP, CRM, accounting, HR integration',
-          'Custom AI agents (chatbot, voice, email)',
-          'Custom development (Python, custom APIs)',
-          'Full team training (full day)',
-          '6-month support and maintenance',
-          'Dedicated account manager',
-          'Guaranteed SLA with < 4h response time',
+          'Complex n8n workflows (40+ nodes) and custom AI agents',
+          'Tailored API integrations and bidirectional webhooks',
+          'Custom dashboards or interfaces if needed',
+          'Complete and detailed documentation',
+          'Team training (2 to 3 sessions)',
+          '2 weeks of post launch support included',
         ],
-        outcome: 'A complete digital transformation with measurable ROI from day one',
-        cta: 'Request a quote',
+        outcome: 'Example: end to end automation engine for a complete business operation, AI agent that processes emails and escalates intelligently, automated content system with human validation',
+        cta: 'Request a Scale quote',
         popular: false,
-        price: null,
-        priceLabel: 'Custom quote',
+        price: 7000,
       },
-    ] as Tier[],
+    ] as BuildTier[],
+
+    // Phase 2
+    phase2Eyebrow: 'PHASE 2',
+    phase2Title: 'The Retainer',
+    phase2Subtitle: 'Monthly support to maintain, optimize and evolve your automations.',
+
+    retainerTiers: [
+      {
+        name: 'Maintenance',
+        description: 'The safety net for your automations',
+        icon: Shield,
+        features: [
+          'Continuous monitoring of your workflows',
+          'Bug fixes and broken connection repairs',
+          'Minor updates (adding a field, modifying a trigger)',
+          'Monthly performance report',
+        ],
+        cta: 'Choose Maintenance',
+        popular: false,
+        price: 300,
+      },
+      {
+        name: 'Evolution',
+        description: 'Your automation grows with you every month',
+        icon: TrendingUp,
+        features: [
+          'Everything in Maintenance',
+          '1 new simple automation per month (or significant improvement)',
+          'Continuous AI workflow optimization (prompt tuning, edge cases)',
+          '2h of monthly strategic consulting to identify next opportunities',
+        ],
+        cta: 'Choose Evolution',
+        popular: true,
+        price: 800,
+      },
+      {
+        name: 'Partner',
+        description: 'Your outsourced automation director',
+        icon: Handshake,
+        features: [
+          'Unlimited automations (approximately 15 to 20h of work per month)',
+          'Priority access and guaranteed responsiveness',
+          'Proactive tech watch with new automation proposals',
+          'Bi weekly strategic review',
+        ],
+        cta: 'Become a Partner',
+        popular: false,
+        price: 2000,
+      },
+    ] as RetainerTier[],
   },
 };
 
 export default function Offers({ lang }: { lang: Lang }) {
   const t = content[lang];
   const [currency, setCurrency] = useState<Currency>('CAD');
-  const [annual, setAnnual] = useState(false);
 
   const formatPrice = (price: number) => {
-    const base = annual ? Math.round(price * 0.8) : price;
-    const converted = Math.ceil((base * currencyConfig[currency].rate) / 100) * 100;
+    const converted = Math.ceil((price * currencyConfig[currency].rate) / 100) * 100;
     return `${currencyConfig[currency].symbol}${converted.toLocaleString('fr-FR')}`;
   };
 
   return (
     <section id="offres" className="py-24 lg:py-32 px-6">
       <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -217,30 +335,8 @@ export default function Offers({ lang }: { lang: Lang }) {
           </h2>
           <p className="text-text-muted text-lg max-w-2xl mx-auto">{t.subtitle}</p>
 
-          {/* Billing toggle + Currency selector */}
-          <div className="flex flex-col items-center gap-4 mt-8">
-            {/* Monthly / Annual toggle */}
-            <div className="flex items-center gap-3 bg-surface rounded-xl p-1.5 border border-border">
-              <button
-                onClick={() => setAnnual(false)}
-                className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                  !annual ? 'bg-white text-text shadow-sm' : 'text-text-muted hover:text-text'
-                }`}
-              >
-                {lang === 'FR' ? 'Mensuel' : 'Monthly'}
-              </button>
-              <button
-                onClick={() => setAnnual(true)}
-                className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${
-                  annual ? 'bg-white text-text shadow-sm' : 'text-text-muted hover:text-text'
-                }`}
-              >
-                {lang === 'FR' ? 'Annuel' : 'Annual'}
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">-20%</span>
-              </button>
-            </div>
-
-            {/* Currency selector */}
+          {/* Currency selector */}
+          <div className="flex justify-center mt-8">
             <div className="flex items-center gap-2">
               {(['CAD', 'EUR', 'USD'] as Currency[]).map((cur) => (
                 <button
@@ -259,9 +355,65 @@ export default function Offers({ lang }: { lang: Lang }) {
           </div>
         </motion.div>
 
-        {/* Tier cards */}
+        {/* ============================================ */}
+        {/* PHASE 0 — Diagnostic Banner                  */}
+        {/* ============================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-spark/5 via-spark/10 to-spark/5 border-2 border-spark/20 p-8 md:p-10">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-spark/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="relative">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div className="flex-1">
+                  <span className="inline-block text-spark text-xs font-semibold tracking-[0.15em] uppercase mb-3 px-3 py-1 rounded bg-white border border-spark/15">
+                    {t.phase0Eyebrow}
+                  </span>
+                  <h3 className="text-2xl md:text-3xl font-black tracking-tight mb-3">
+                    {t.phase0Title}
+                  </h3>
+                  <p className="text-text-muted text-sm leading-relaxed max-w-2xl">
+                    {t.phase0Description}
+                  </p>
+                </div>
+                <div className="flex-shrink-0">
+                  <a
+                    href="#booking"
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-spark hover:bg-spark-hover text-white font-semibold text-sm transition-colors group shadow-lg shadow-spark/20"
+                  >
+                    {t.phase0Cta}
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ============================================ */}
+        {/* PHASE 1 — Le Build                           */}
+        {/* ============================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-10"
+        >
+          <span className="inline-block text-spark text-xs font-semibold tracking-[0.15em] uppercase mb-3 px-3 py-1 rounded bg-spark-light border border-spark/15">
+            {t.phase1Eyebrow}
+          </span>
+          <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-2">
+            {t.phase1Title}
+          </h3>
+          <p className="text-text-muted text-base max-w-xl mx-auto">{t.phase1Subtitle}</p>
+        </motion.div>
+
+        {/* Build tier cards */}
         <div className="grid lg:grid-cols-3 gap-5 mb-10">
-          {t.tiers.map((tier, idx) => {
+          {t.buildTiers.map((tier, idx) => {
             const Icon = tier.icon;
             return (
               <motion.div
@@ -272,7 +424,7 @@ export default function Offers({ lang }: { lang: Lang }) {
                 transition={{ delay: idx * 0.08 }}
                 className={`rounded-2xl border p-7 flex flex-col relative ${
                   tier.popular
-                    ? 'border-spark bg-white shadow-lg shadow-spark/8'
+                    ? 'border-spark bg-white shadow-lg shadow-spark/8 scale-[1.02] lg:scale-105 z-10'
                     : 'border-border bg-white'
                 }`}
               >
@@ -295,27 +447,12 @@ export default function Offers({ lang }: { lang: Lang }) {
 
                 {/* Price */}
                 <div className="mb-4">
-                  {tier.price !== null ? (
-                    <div>
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-black text-text">
-                          {formatPrice(tier.price)}
-                        </span>
-                        <span className="text-text-muted text-sm font-medium">
-                          {annual ? (lang === 'FR' ? '/mois (facturé annuellement)' : '/mo (billed annually)') : t.perMonth}
-                        </span>
-                      </div>
-                      {annual && (
-                        <p className="text-emerald-600 text-xs font-semibold mt-1">
-                          {lang === 'FR' ? 'Vous économisez 20%' : 'You save 20%'}
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="text-2xl font-bold text-spark">
-                      {tier.priceLabel}
-                    </div>
-                  )}
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-4xl font-black text-text">
+                      {formatPrice(tier.price)}
+                    </span>
+                  </div>
+                  <p className="text-text-muted text-xs font-medium mt-1">{t.oneTimePrice}</p>
                 </div>
 
                 <p className="text-text-muted text-sm leading-relaxed mb-6">{tier.description}</p>
@@ -367,12 +504,104 @@ export default function Offers({ lang }: { lang: Lang }) {
           })}
         </div>
 
+        {/* ============================================ */}
+        {/* PHASE 2 — Le Retainer                        */}
+        {/* ============================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-10 mt-20"
+        >
+          <span className="inline-block text-spark text-xs font-semibold tracking-[0.15em] uppercase mb-3 px-3 py-1 rounded bg-spark-light border border-spark/15">
+            {t.phase2Eyebrow}
+          </span>
+          <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-2">
+            {t.phase2Title}
+          </h3>
+          <p className="text-text-muted text-base max-w-xl mx-auto">{t.phase2Subtitle}</p>
+        </motion.div>
+
+        {/* Retainer tier cards */}
+        <div className="grid md:grid-cols-3 gap-5 mb-10">
+          {t.retainerTiers.map((tier, idx) => {
+            const Icon = tier.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08 }}
+                className={`rounded-2xl border p-6 flex flex-col relative ${
+                  tier.popular
+                    ? 'border-spark bg-white shadow-lg shadow-spark/8'
+                    : 'border-border bg-white'
+                }`}
+              >
+                {tier.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-spark text-white text-xs font-semibold rounded-full">
+                    {t.popularBadge}
+                  </div>
+                )}
+
+                {/* Header */}
+                <div className="flex items-center gap-3 mb-4">
+                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${tier.popular ? 'bg-spark text-white' : 'bg-spark-light text-spark'}`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h4 className="font-bold text-lg">{tier.name}</h4>
+                </div>
+
+                {/* Price */}
+                <div className="mb-3">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-black text-text">
+                      {formatPrice(tier.price)}
+                    </span>
+                    <span className="text-text-muted text-sm font-medium">
+                      {t.perMonth}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-text-muted text-sm leading-relaxed mb-5">{tier.description}</p>
+
+                {/* Features */}
+                <div className="mb-6 flex-grow">
+                  <ul className="space-y-2">
+                    {tier.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-spark flex-shrink-0 mt-0.5" />
+                        <span className="text-sm text-text">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* CTA */}
+                <a
+                  href="#booking"
+                  className={`flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-colors group ${
+                    tier.popular
+                      ? 'bg-spark hover:bg-spark-hover text-white'
+                      : 'bg-text hover:bg-navy text-white'
+                  }`}
+                >
+                  {tier.cta}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </motion.div>
+            );
+          })}
+        </div>
+
         {/* Guarantee */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto"
+          className="text-center max-w-2xl mx-auto mt-12"
         >
           <p className="text-text-muted text-sm leading-relaxed">
             {t.guarantee}

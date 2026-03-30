@@ -37,15 +37,17 @@ export default function CalBooking({ lang }: { lang: Lang }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="rounded-2xl overflow-hidden border border-border bg-white shadow-sm"
+          className="flex items-center justify-center rounded-2xl overflow-hidden border border-border bg-white shadow-sm"
         >
-          <iframe
-            src={`https://cal.com/guillaume-vaudescal-djxmnj?embed=true&layout=month_view&theme=light&lang=${lang === 'FR' ? 'fr' : 'en'}`}
-            title={lang === 'FR' ? 'Calendrier de reservation' : 'Booking calendar'}
-            className="w-full border-0"
-            style={{ height: '680px', minHeight: '680px' }}
-            loading="lazy"
-          />
+          <div className="w-full max-w-3xl mx-auto">
+            <iframe
+              src={`https://cal.com/guillaume-vaudescal-djxmnj?embed=true&layout=month_view&theme=light&lang=${lang === 'FR' ? 'fr' : 'en'}`}
+              title={lang === 'FR' ? 'Calendrier de reservation' : 'Booking calendar'}
+              className="w-full border-0"
+              style={{ height: '680px', minHeight: '680px' }}
+              loading="lazy"
+            />
+          </div>
         </motion.div>
       </div>
     </section>

@@ -63,8 +63,8 @@ const phases: Phase[] = [
   {
     id: 2,
     name: { FR: 'Conception', EN: 'Design' },
-    startWeek: 1,
-    duration: 2,
+    startWeek: 2,
+    duration: 1,
     icon: Target,
     color: '#8B5CF6',
     description: {
@@ -101,8 +101,8 @@ const phases: Phase[] = [
   {
     id: 3,
     name: { FR: 'Développement', EN: 'Development' },
-    startWeek: 2,
-    duration: 2,
+    startWeek: 3,
+    duration: 1,
     icon: Zap,
     color: '#EA580C',
     description: {
@@ -139,8 +139,8 @@ const phases: Phase[] = [
   {
     id: 4,
     name: { FR: 'Déploiement', EN: 'Deployment' },
-    startWeek: 3,
-    duration: 2,
+    startWeek: 4,
+    duration: 1,
     icon: TrendingUp,
     color: '#10B981',
     description: {
@@ -179,8 +179,8 @@ const phases: Phase[] = [
   {
     id: 5,
     name: { FR: 'Optimisation', EN: 'Optimization' },
-    startWeek: 4,
-    duration: 2,
+    startWeek: 5,
+    duration: 1,
     isOpenEnded: true,
     icon: Settings,
     color: '#F59E0B',
