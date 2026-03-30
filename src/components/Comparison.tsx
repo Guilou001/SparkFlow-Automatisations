@@ -1,79 +1,79 @@
-import { Zap, PenLine, Shield, BarChart3, Handshake, MessageSquare } from 'lucide-react';
+import { Search, Cpu, Link, BarChart3, Layers, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Lang } from '../App';
 
 const content = {
   FR: {
     eyebrow: 'POURQUOI SPARKFLOW',
-    title: 'Tout ce qu\'il faut pour générer des leads qualifiés',
-    subtitle: 'Une approche structurée, pilotée par la data et l\'IA, pour transformer votre prospection.',
+    title: 'Tout ce qu\'il faut pour automatiser votre entreprise',
+    subtitle: 'Une approche structurée, pilotée par la data et l\'IA, pour transformer vos processus manuels en workflows performants.',
     items: [
       {
-        icon: Zap,
-        title: 'Stratégie sur-mesure',
-        description: 'Campagnes personnalisées basées sur votre ICP, vos objectifs et votre marché cible.',
+        icon: Search,
+        title: 'Audit sur-mesure',
+        description: 'Analyse approfondie de vos processus pour identifier les opportunités d\'automatisation à fort impact.',
       },
       {
-        icon: PenLine,
-        title: 'Copywriting qui convertit',
-        description: 'Séquences de messages qui résonnent avec les douleurs réelles de vos prospects.',
+        icon: Cpu,
+        title: 'Workflows intelligents',
+        description: 'Automatisations conçues avec l\'IA pour s\'adapter à vos cas d\'usage spécifiques.',
       },
       {
-        icon: Shield,
-        title: 'Infrastructure blindée',
-        description: 'SPF, DKIM, DMARC, warm-up et rotation de domaines pour une délivrabilité maximale.',
+        icon: Link,
+        title: 'Intégrations robustes',
+        description: 'Connexion fiable entre tous vos outils : CRM, ERP, email, facturation, et plus encore.',
       },
       {
         icon: BarChart3,
-        title: 'Optimisation data-driven',
-        description: 'A/B testing continu et reporting transparent pour améliorer chaque campagne.',
+        title: 'Optimisation continue',
+        description: 'Monitoring en temps réel et ajustements proactifs pour maximiser la performance de vos workflows.',
       },
       {
-        icon: MessageSquare,
-        title: 'Multicanal orchestré',
-        description: 'Email, LinkedIn et téléphone coordonnés pour maximiser vos points de contact.',
+        icon: Layers,
+        title: 'Approche multicanale',
+        description: 'Automatisations qui couvrent email, CRM, facturation, RH, support client et plus.',
       },
       {
-        icon: Handshake,
-        title: 'Partenaire transparent',
-        description: 'Accès complet à vos métriques, reporting hebdomadaire et accompagnement dédié.',
+        icon: Eye,
+        title: 'Transparence totale',
+        description: 'Documentation complète, accès à tous vos workflows, et reporting détaillé de chaque automatisation.',
       },
     ],
   },
   EN: {
     eyebrow: 'WHY SPARKFLOW',
-    title: 'Everything you need to generate qualified leads',
-    subtitle: 'A structured approach, powered by data and AI, to transform your prospecting.',
+    title: 'Everything you need to automate your business',
+    subtitle: 'A structured, data-driven and AI-powered approach to transform your manual processes into high-performance workflows.',
     items: [
       {
-        icon: Zap,
-        title: 'Custom strategy',
-        description: 'Personalized campaigns based on your ICP, goals and target market.',
+        icon: Search,
+        title: 'Custom audit',
+        description: 'In-depth analysis of your processes to identify high-impact automation opportunities.',
       },
       {
-        icon: PenLine,
-        title: 'Copywriting that converts',
-        description: 'Message sequences that resonate with your prospects\' real pain points.',
+        icon: Cpu,
+        title: 'Smart workflows',
+        description: 'AI-powered automations designed to adapt to your specific use cases.',
       },
       {
-        icon: Shield,
-        title: 'Bulletproof infrastructure',
-        description: 'SPF, DKIM, DMARC, warm-up and domain rotation for maximum deliverability.',
+        icon: Link,
+        title: 'Robust integrations',
+        description: 'Reliable connection between all your tools: CRM, ERP, email, billing, and more.',
       },
       {
         icon: BarChart3,
-        title: 'Data-driven optimization',
-        description: 'Continuous A/B testing and transparent reporting to improve every campaign.',
+        title: 'Continuous optimization',
+        description: 'Real-time monitoring and proactive adjustments to maximize your workflow performance.',
       },
       {
-        icon: MessageSquare,
-        title: 'Orchestrated multichannel',
-        description: 'Email, LinkedIn and phone coordinated to maximize your touchpoints.',
+        icon: Layers,
+        title: 'Multi-channel approach',
+        description: 'Automations covering email, CRM, billing, HR, customer support and more.',
       },
       {
-        icon: Handshake,
-        title: 'Transparent partner',
-        description: 'Full access to your metrics, weekly reporting and dedicated support.',
+        icon: Eye,
+        title: 'Full transparency',
+        description: 'Complete documentation, access to all your workflows, and detailed reporting of every automation.',
       },
     ],
   },

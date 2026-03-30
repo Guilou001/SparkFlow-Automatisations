@@ -6,23 +6,23 @@ const guillaumePhoto = '/guillaume-vaudescal.webp';
 
 const content = {
   FR: {
-    title: "L'expert derrière votre croissance",
+    title: "L'expert derrière vos automatisations",
     name: 'Guillaume Vaudescal',
     role: 'Fondateur de Sparkflow',
     bio: [
-      'Après une maîtrise en économie et finance et une expérience en cabinet de consultation, Guillaume a trouvé sa passion au croisement de l\'analyse de marché et de la stratégie de développement commercial.',
-      'Spécialisé dans la génération de leads, il a aidé plusieurs entreprises à augmenter significativement leurs revenus grâce à des systèmes automatisés et performants. Sa philosophie : un bon accompagnement va au-delà des outils : il s\'agit de comprendre les besoins uniques de chaque client et d\'optimiser chaque étape du processus de prospection.',
+      'Après une maîtrise en économie et finance et une expérience en cabinet de consultation, Guillaume a trouvé sa passion au croisement de l\'optimisation des processus et de l\'intelligence artificielle.',
+      'Spécialisé dans l\'automatisation sur mesure, il a aidé plusieurs entreprises à transformer leurs processus manuels en workflows automatisés et performants. Sa philosophie : une bonne automatisation va au-delà de la technique — il s\'agit de comprendre les besoins uniques de chaque client et d\'optimiser chaque étape de leurs opérations.',
     ],
     cta: 'Planifier un échange',
     email: 'vaudescal.guillaumepro@gmail.com',
   },
   EN: {
-    title: 'The expert behind your growth',
+    title: 'The expert behind your automations',
     name: 'Guillaume Vaudescal',
     role: 'Founder of Sparkflow',
     bio: [
-      'After earning a master\'s degree in Economics & Finance and working at a major consulting firm, Guillaume found his passion at the intersection of market analysis and business development strategy.',
-      'Specializing in lead generation, he has helped multiple companies significantly increase their revenue through automated, high-performance systems. His philosophy: great support goes beyond tools — it\'s about understanding each client\'s unique needs and optimizing every step of the prospecting process.',
+      'After a master\'s in economics and finance and consulting experience, Guillaume found his passion at the intersection of process optimization and artificial intelligence.',
+      'Specialized in custom automation, he has helped multiple businesses transform their manual processes into automated, high-performance workflows. His philosophy: good automation goes beyond technology — it\'s about understanding each client\'s unique needs and optimizing every step of their operations.',
     ],
     cta: 'Schedule a call',
     email: 'vaudescal.guillaumepro@gmail.com',

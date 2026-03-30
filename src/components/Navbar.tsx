@@ -35,15 +35,15 @@ const dropdownLabel: Record<string, string> = { FR: 'Ressources', EN: 'Resources
 const dropdownItems: Record<string, DropdownItem[]> = {
   FR: [
     { label: 'Calculateur ROI', path: '/roi', icon: Calculator, desc: 'Estimez votre retour sur investissement' },
-    { label: 'Automatisations', path: '/automations', icon: Cpu, desc: 'Découvrez nos solutions d\'automatisation' },
-    { label: 'Formation', path: '/training', icon: GraduationCap, desc: 'Formez votre équipe à l\'IA et au Sales' },
-    { label: 'Blog', path: '/blog', icon: BookOpen, desc: 'Articles et guides sur l\'outbound B2B' },
+    { label: 'Automatisations', path: '/automations', icon: Cpu, desc: 'Découvrez nos workflows automatisés sur mesure' },
+    { label: 'Formation', path: '/training', icon: GraduationCap, desc: 'Formez votre équipe à l\'IA et à l\'automatisation' },
+    { label: 'Blog', path: '/blog', icon: BookOpen, desc: 'Articles et guides sur l\'automatisation' },
   ],
   EN: [
     { label: 'ROI Calculator', path: '/roi', icon: Calculator, desc: 'Estimate your return on investment' },
-    { label: 'Automations', path: '/automations', icon: Cpu, desc: 'Discover our automation solutions' },
-    { label: 'Training', path: '/training', icon: GraduationCap, desc: 'Train your team on AI and Sales' },
-    { label: 'Blog', path: '/blog', icon: BookOpen, desc: 'Articles and guides on B2B outbound' },
+    { label: 'Automations', path: '/automations', icon: Cpu, desc: 'Discover our custom automated workflows' },
+    { label: 'Training', path: '/training', icon: GraduationCap, desc: 'Train your team on AI and automation' },
+    { label: 'Blog', path: '/blog', icon: BookOpen, desc: 'Articles and guides on automation' },
   ],
 };
 

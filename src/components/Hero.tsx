@@ -4,31 +4,31 @@ import type { Lang } from '../App';
 
 const content = {
   FR: {
-    eyebrow: 'AGENCE DE GÉNÉRATION DE LEADS B2B',
-    titleLine1: 'Vos meilleurs clients',
-    titleLine2: 'existent déjà.',
-    titleHighlight: 'Nous les trouvons.',
+    eyebrow: 'AGENCE D\'AUTOMATISATION SUR MESURE',
+    titleLine1: 'Vos tâches répétitives',
+    titleLine2: 'ralentissent votre croissance.',
+    titleHighlight: 'Nous les automatisons.',
     subtitle:
-      'Sparkflow construit votre système de prospection automatisé pour remplir votre agenda de rendez-vous qualifiés, pendant que vous vous concentrez sur le closing.',
+      'Sparkflow conçoit vos automatisations sur mesure pour éliminer les tâches manuelles, réduire les erreurs et vous faire gagner des heures chaque semaine.',
     cta: 'Obtenir un rendez-vous',
     stats: [
-      { value: '200+', label: 'RDV qualifiés / an' },
-      { value: '95%', label: 'Taux de délivrabilité' },
-      { value: '3x', label: 'ROI moyen observé' },
+      { value: '50+', label: 'Automatisations déployées' },
+      { value: '20h+', label: 'Économisées par client/semaine' },
+      { value: '3x', label: 'ROI moyen en 8 semaines' },
     ],
   },
   EN: {
-    eyebrow: 'B2B LEAD GENERATION AGENCY',
-    titleLine1: 'Your best clients',
-    titleLine2: 'already exist.',
-    titleHighlight: 'We find them.',
+    eyebrow: 'CUSTOM AUTOMATION AGENCY',
+    titleLine1: 'Your repetitive tasks',
+    titleLine2: 'slow down your growth.',
+    titleHighlight: 'We automate them.',
     subtitle:
-      'Sparkflow builds your automated prospecting system to fill your calendar with qualified meetings, while you focus on closing deals.',
+      'Sparkflow builds custom automations to eliminate manual tasks, reduce errors, and save you hours every week.',
     cta: 'Book a meeting',
     stats: [
-      { value: '200+', label: 'Qualified meetings / yr' },
-      { value: '95%', label: 'Deliverability rate' },
-      { value: '3x', label: 'Average ROI' },
+      { value: '50+', label: 'Automations deployed' },
+      { value: '20h+', label: 'Saved per client/week' },
+      { value: '3x', label: 'Average ROI in 8 weeks' },
     ],
   },
 };

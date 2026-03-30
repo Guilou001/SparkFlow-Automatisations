@@ -28,24 +28,24 @@ const BASE_URL = 'https://sparkflow-landing.vercel.app';
 
 const seo: Record<string, { FR: { title: string; desc: string }; EN: { title: string; desc: string } }> = {
   '/': {
-    FR: { title: 'Sparkflow | Generation de Leads B2B Automatisee au Quebec', desc: 'Sparkflow construit votre systeme de prospection automatise pour remplir votre agenda de rendez-vous qualifies B2B. Agence basee au Quebec, Canada.' },
-    EN: { title: 'Sparkflow | Automated B2B Lead Generation in Quebec', desc: 'Sparkflow builds your automated prospecting system to fill your calendar with qualified B2B meetings. Agency based in Quebec, Canada.' },
+    FR: { title: 'Sparkflow | Automatisation Sur Mesure pour Entreprises', desc: 'Sparkflow conçoit vos automatisations sur mesure pour eliminer les taches manuelles, reduire les erreurs et gagner des heures chaque semaine. Agence basee au Quebec.' },
+    EN: { title: 'Sparkflow | Custom Automation for Businesses', desc: 'Sparkflow builds custom automations to eliminate manual tasks, reduce errors, and save you hours every week. Agency based in Quebec.' },
   },
   '/roi': {
-    FR: { title: 'Calculateur ROI | Sparkflow', desc: 'Estimez votre retour sur investissement avec la prospection automatisee B2B. Calculateur interactif gratuit.' },
-    EN: { title: 'ROI Calculator | Sparkflow', desc: 'Estimate your return on investment with automated B2B prospecting. Free interactive calculator.' },
+    FR: { title: 'Calculateur ROI | Sparkflow', desc: 'Estimez votre retour sur investissement avec l\'automatisation sur mesure. Calculateur interactif gratuit.' },
+    EN: { title: 'ROI Calculator | Sparkflow', desc: 'Estimate your return on investment with custom business automation. Free interactive calculator.' },
   },
   '/automations': {
-    FR: { title: 'Automatisations & Etudes de cas | Sparkflow', desc: 'Decouvrez nos automatisations de prospection B2B et nos etudes de cas clients avec resultats concrets.' },
-    EN: { title: 'Automations & Case Studies | Sparkflow', desc: 'Discover our B2B prospecting automations and client case studies with concrete results.' },
+    FR: { title: 'Automatisations & Etudes de cas | Sparkflow', desc: 'Decouvrez nos automatisations sur mesure et nos etudes de cas clients avec resultats concrets.' },
+    EN: { title: 'Automations & Case Studies | Sparkflow', desc: 'Discover our custom automations and client case studies with concrete results.' },
   },
   '/training': {
-    FR: { title: 'Formation IA & Sales | Sparkflow', desc: 'Formez votre equipe commerciale a l\'IA et a la prospection automatisee. Formations pratiques et sur mesure.' },
-    EN: { title: 'AI & Sales Training | Sparkflow', desc: 'Train your sales team on AI and automated prospecting. Practical, tailored training programs.' },
+    FR: { title: 'Formation IA & Automatisation | Sparkflow', desc: 'Formez votre equipe a l\'IA et a l\'automatisation des processus. Formations pratiques et sur mesure.' },
+    EN: { title: 'AI & Automation Training | Sparkflow', desc: 'Train your team on AI and business process automation. Practical, tailored training programs.' },
   },
   '/blog': {
-    FR: { title: 'Blog Prospection B2B | Sparkflow', desc: 'Articles et guides pratiques pour maitriser la prospection B2B, le cold email, LinkedIn et l\'automatisation.' },
-    EN: { title: 'B2B Prospecting Blog | Sparkflow', desc: 'Articles and practical guides to master B2B prospecting, cold email, LinkedIn and automation.' },
+    FR: { title: 'Blog Automatisation & IA | Sparkflow', desc: 'Articles et guides pratiques pour maitriser l\'automatisation, les workflows, n8n, Make et l\'IA.' },
+    EN: { title: 'Automation & AI Blog | Sparkflow', desc: 'Articles and practical guides to master automation, workflows, n8n, Make and AI.' },
   },
   '/legal': {
     FR: { title: 'Mentions Legales | Sparkflow', desc: 'Mentions legales du site Sparkflow. Editeur, hebergement, propriete intellectuelle, droit applicable.' },
@@ -157,7 +157,7 @@ function App() {
             href="#booking"
             className="flex items-center justify-center gap-2 bg-spark hover:bg-spark-hover text-white w-full py-3.5 rounded-xl font-semibold text-sm transition-colors"
           >
-            {lang === 'FR' ? 'Obtenir un rendez-vous' : 'Book a meeting'}
+            {lang === 'FR' ? 'Réserver un appel' : 'Book a call'}
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

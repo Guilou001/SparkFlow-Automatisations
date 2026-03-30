@@ -23,11 +23,11 @@ const content: Record<string, {
   copyright: string;
 }> = {
   FR: {
-    ctaTitle: 'Prêt à remplir votre agenda de rendez-vous qualifiés ?',
+    ctaTitle: 'Prêt à automatiser vos processus et gagner du temps ?',
     ctaSubtitle: 'Premier échange de 30 min gratuit et sans engagement.',
     ctaButton: 'Obtenir un rendez-vous',
     description:
-      "Sparkflow. Agence experte en génération de leads B2B, automatisation et outbound marketing. Nous transformons votre marché adressable en pipeline prévisible.",
+      "Sparkflow. Agence experte en automatisation sur mesure et intégration IA. Nous transformons vos processus manuels en workflows automatisés et performants.",
     columns: [
       {
         title: 'Services',
@@ -36,7 +36,7 @@ const content: Record<string, {
           { label: 'Notre méthode', hash: '#methode' },
           { label: 'Nos offres', hash: '#offres' },
           { label: 'Automatisations', path: '/automations' },
-          { label: 'Formation IA & Sales', path: '/training' },
+          { label: 'Formation IA & Automatisation', path: '/training' },
         ],
       },
       {
@@ -60,11 +60,11 @@ const content: Record<string, {
     copyright: `© ${new Date().getFullYear()} Sparkflow. Tous droits réservés.`,
   },
   EN: {
-    ctaTitle: 'Ready to fill your calendar with qualified meetings?',
-    ctaSubtitle: 'Free 30-min initial call, no commitment.',
+    ctaTitle: 'Ready to automate your processes and save time?',
+    ctaSubtitle: 'Free 30-minute discovery call, no commitment.',
     ctaButton: 'Book a meeting',
     description:
-      'Sparkflow. Expert agency in B2B lead generation, automation, and outbound marketing. We turn your addressable market into a predictable pipeline.',
+      'Sparkflow. Expert agency in custom automation and AI integration. We transform your manual processes into automated, high-performance workflows.',
     columns: [
       {
         title: 'Services',
@@ -73,7 +73,7 @@ const content: Record<string, {
           { label: 'Our Method', hash: '#methode' },
           { label: 'Our Plans', hash: '#offres' },
           { label: 'Automations', path: '/automations' },
-          { label: 'AI & Sales Training', path: '/training' },
+          { label: 'AI & Automation Training', path: '/training' },
         ],
       },
       {

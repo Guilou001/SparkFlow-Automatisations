@@ -9,28 +9,28 @@ const content = {
     subtitle: 'Tout ce que vous devez savoir avant de commencer.',
     items: [
       {
-        q: 'Combien de temps faut-il pour voir les premiers résultats ?',
-        a: 'Les premières campagnes sont lancées sous 2 à 3 semaines après le diagnostic initial. Les premiers rendez-vous qualifiés arrivent généralement dans le premier mois. La phase de scaling intervient à partir du mois 2.',
+        q: 'Combien de temps faut-il pour mettre en place une automatisation ?',
+        a: 'Les automatisations simples (1-2 workflows) sont opérationnelles en 2-3 semaines. Les projets plus complexes multi-départements prennent 4-8 semaines. Dès la semaine 1, vous recevez un audit complet avec une roadmap détaillée.',
       },
       {
-        q: 'Est-ce que ça fonctionne dans mon secteur ?',
-        a: "Notre méthode s'adapte à tous les secteurs B2B : SaaS, conseil, agences, services financiers, industrie, recrutement... L'audit initial nous permet d'adapter notre approche à votre marché spécifique et à votre ICP.",
+        q: 'Est-ce que ça fonctionne avec mes outils existants ?',
+        a: "Oui. Nous nous intégrons avec plus de 500 outils : CRM (HubSpot, Pipedrive, Salesforce), ERP, Google Workspace, Slack, outils comptables (QuickBooks, Xero), et bien plus. Si votre outil a une API, nous pouvons l'automatiser.",
       },
       {
-        q: "Quelle est la différence avec une agence classique ?",
-        a: "Nous ne vendons pas de leads froids depuis une base de données. Nous construisons un système sur mesure qui cible vos prospects idéaux avec des messages hyper-personnalisés, et nous optimisons en continu via l'A/B testing et l'analyse des données.",
+        q: "Qu'est-ce qui vous différencie des autres agences d'automatisation ?",
+        a: "Notre approche combine automatisation no-code (n8n, Make) et IA (Claude, GPT) pour des workflows intelligents qui s'adaptent. Nous ne vendons pas de templates génériques : chaque solution est conçue sur mesure pour vos processus spécifiques.",
       },
       {
-        q: 'Dois-je gérer les outils moi-même ?',
-        a: "Non. Nous gérons l'intégralité de la configuration technique : domaines, boîtes mail, séquences d'emails, copywriting, automatisations et monitoring. Vous n'avez qu'à prendre les rendez-vous qualifiés qui arrivent dans votre agenda.",
+        q: 'Dois-je avoir des compétences techniques ?',
+        a: "Non. Nous gérons toute la partie technique : conception, développement, tests et déploiement. Nous formons ensuite votre équipe à utiliser les automatisations. Vous n'avez besoin d'aucune compétence en code.",
       },
       {
-        q: 'Comment se passe le premier échange ?',
-        a: "On commence par un appel découverte gratuit de 30 minutes. On analyse votre marché, votre ICP et vos objectifs pour déterminer si notre approche est la bonne pour vous. Aucun engagement, juste une discussion stratégique pour voir si on peut travailler ensemble.",
+        q: 'Comment se passe le premier appel ?',
+        a: "C'est un appel découverte gratuit de 30 minutes, sans engagement. Nous analysons ensemble vos processus actuels, identifions les opportunités d'automatisation et estimons le ROI potentiel.",
       },
       {
-        q: 'Et si les résultats ne sont pas au rendez-vous ?',
-        a: "Notre approche en deux phases (Laboratoire puis Automatisation) est conçue pour minimiser les risques. La phase Laboratoire permet de tester et valider les hypothèses avant de passer au scaling. Un Go/NoGo formel est prévu avant chaque étape.",
+        q: "Et si l'automatisation ne fonctionne pas comme prévu ?",
+        a: "Chaque automatisation passe par une phase de test rigoureuse avant le déploiement. Un point de validation est prévu à chaque étape. Si quelque chose ne correspond pas à vos attentes, nous ajustons sans frais supplémentaires.",
       },
     ],
   },
@@ -39,28 +39,28 @@ const content = {
     subtitle: 'Everything you need to know before getting started.',
     items: [
       {
-        q: 'How long before I see results?',
-        a: 'First campaigns launch within 2-3 weeks after the initial diagnostic. First qualified meetings typically arrive within the first month. Scaling begins from month 2 onward.',
+        q: 'How long does it take to set up an automation?',
+        a: 'Simple automations (1-2 workflows) are operational in 2-3 weeks. More complex multi-department projects take 4-8 weeks. From week 1, you receive a complete audit with a detailed roadmap.',
       },
       {
-        q: 'Does this work in my industry?',
-        a: 'Our method adapts to all B2B sectors: SaaS, consulting, agencies, financial services, manufacturing, recruiting... The initial audit lets us tailor our approach to your specific market and ICP.',
+        q: 'Does it work with my existing tools?',
+        a: 'Yes. We integrate with 500+ tools: CRM (HubSpot, Pipedrive, Salesforce), ERP, Google Workspace, Slack, accounting tools (QuickBooks, Xero), and more. If your tool has an API, we can automate it.',
       },
       {
-        q: "What's different from a typical agency?",
-        a: "We don't sell cold leads from a database. We build a custom system targeting your ideal prospects with hyper-personalized messages, continuously optimized through A/B testing and data analysis.",
+        q: 'What makes you different from other automation agencies?',
+        a: "Our approach combines no-code automation (n8n, Make) and AI (Claude, GPT) for intelligent, adaptive workflows. We don't sell generic templates: every solution is custom-designed for your specific processes.",
       },
       {
-        q: 'Do I need to manage the tools myself?',
-        a: "No. We handle all technical configuration: domains, mailboxes, email sequences, copywriting, automations, and monitoring. You just need to take the qualified meetings that land in your calendar.",
+        q: 'Do I need technical skills?',
+        a: "No. We handle all the technical aspects: design, development, testing, and deployment. We then train your team to use the automations. You don't need any coding skills.",
       },
       {
         q: 'How does the first call work?',
-        a: 'We start with a free 30-minute discovery call. We analyze your market, your ICP and your goals to determine if our approach is the right fit. No commitment, just a strategic conversation to see if we can work together.',
+        a: "It's a free 30-minute discovery call with no commitment. We analyze your current processes together, identify automation opportunities, and estimate potential ROI.",
       },
       {
-        q: "What if results don't meet expectations?",
-        a: 'Our two-phase approach (Laboratory then Automation) is designed to minimize risk. The Laboratory phase tests and validates hypotheses before scaling. A formal Go/NoGo review is built into each stage.',
+        q: "What if the automation doesn't work as expected?",
+        a: 'Every automation goes through a rigorous testing phase before deployment. A validation checkpoint is scheduled at each stage. If something doesn\'t meet your expectations, we adjust at no additional cost.',
       },
     ],
   },

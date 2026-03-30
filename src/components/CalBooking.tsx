@@ -3,14 +3,14 @@ import type { Lang } from '../App';
 
 const content = {
   FR: {
-    title: 'Reservez votre appel decouverte',
+    title: 'Réservez votre appel découverte',
     subtitle:
-      'Choisissez un creneau qui vous convient. En 30 minutes, on analyse ensemble votre processus de prospection et on identifie les leviers de croissance.',
+      'Choisissez un créneau qui vous convient. En 30 minutes, nous analysons ensemble vos processus et identifions les automatisations à fort impact pour votre entreprise.',
   },
   EN: {
     title: 'Book your discovery call',
     subtitle:
-      'Pick a time that works for you. In 30 minutes, we analyze your prospecting process together and identify growth levers.',
+      'Choose a time that suits you. In 30 minutes, we\'ll analyze your processes together and identify high-impact automations for your business.',
   },
 };
 

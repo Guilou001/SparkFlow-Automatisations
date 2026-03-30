@@ -24,174 +24,194 @@ interface Phase {
 const phases: Phase[] = [
   {
     id: 1,
-    name: { FR: 'Onboarding', EN: 'Onboarding' },
+    name: { FR: 'Découverte', EN: 'Discovery' },
     startWeek: 1,
-    duration: 2,
+    duration: 1,
     icon: Rocket,
     color: '#3B82F6',
     description: {
-      FR: 'Lancement du projet et infrastructure technique',
-      EN: 'Project kickoff and technical infrastructure'
+      FR: 'Audit de vos processus et définition de la roadmap',
+      EN: 'Audit of your processes and roadmap definition'
     },
     activities: {
       FR: [
-        'Formulaire d\'embarquement et Fair Use Agreement',
-        'Appel stratégique avec Guillaume Vaudescal',
-        'Configuration complète des domaines (DNS, SPF, DKIM)',
-        'Warm-up progressif de vos boîtes mail'
+        'Appel découverte de 30 min',
+        'Analyse de vos processus actuels',
+        'Identification des quick wins',
+        'Proposition de roadmap personnalisée'
       ],
       EN: [
-        'Onboarding form and Fair Use Agreement',
-        'Strategic call with Guillaume Vaudescal',
-        'Complete domain configuration (DNS, SPF, DKIM)',
-        'Progressive email warm-up'
+        '30-minute discovery call',
+        'Analysis of your current processes',
+        'Identification of quick wins',
+        'Personalized roadmap proposal'
       ]
     },
     deliverables: {
       FR: [
-        'Infrastructure technique opérationnelle',
-        'Domaines et boîtes mail prêts'
+        'Rapport d\'audit des processus',
+        'Roadmap d\'automatisation priorisée',
+        'Estimation du ROI attendu'
       ],
       EN: [
-        'Operational technical infrastructure',
-        'Domains and email boxes ready'
+        'Process audit report',
+        'Prioritized automation roadmap',
+        'Expected ROI estimate'
       ]
     }
   },
   {
     id: 2,
-    name: { FR: 'Stratégie & Prospects', EN: 'Strategy & Prospects' },
-    startWeek: 2,
+    name: { FR: 'Conception', EN: 'Design' },
+    startWeek: 1,
     duration: 2,
     icon: Target,
     color: '#8B5CF6',
     description: {
-      FR: 'Analyse, stratégie multicanale et constitution de la base prospects',
-      EN: 'Analysis, multi-channel strategy and prospect database creation'
+      FR: 'Architecture des workflows et sélection des outils',
+      EN: 'Workflow architecture and tool selection'
     },
     activities: {
       FR: [
-        'Analyse ICP et stratégie multicanale (email + LinkedIn)',
-        'Rédaction et validation des séquences personnalisées',
-        'Constitution de votre liste de prospects qualifiés'
+        'Architecture des workflows',
+        'Sélection des outils et intégrations',
+        'Maquettage des automatisations',
+        'Validation avec votre équipe'
       ],
       EN: [
-        'ICP analysis and multi-channel strategy (email + LinkedIn)',
-        'Writing and validation of personalized sequences',
-        'Building your qualified prospect list'
+        'Workflow architecture',
+        'Tool and integration selection',
+        'Automation prototyping',
+        'Validation with your team'
       ]
     },
     deliverables: {
       FR: [
-        'Stratégie multicanale documentée',
-        'Séquences prêtes à l\'envoi'
+        'Schémas des workflows détaillés',
+        'Liste des intégrations requises',
+        'Planning de développement'
       ],
       EN: [
-        'Documented multi-channel strategy',
-        'Sequences ready to send'
+        'Detailed workflow diagrams',
+        'Required integrations list',
+        'Development schedule'
       ]
     }
   },
   {
     id: 3,
-    name: { FR: 'Tests & Lancement', EN: 'Testing & Launch' },
-    startWeek: 4,
+    name: { FR: 'Développement', EN: 'Development' },
+    startWeek: 2,
     duration: 2,
     icon: Zap,
     color: '#EA580C',
     description: {
-      FR: 'Vérifications finales et lancement de la machine',
-      EN: 'Final checks and machine launch'
+      FR: 'Construction et tests des workflows automatisés',
+      EN: 'Building and testing automated workflows'
     },
     activities: {
       FR: [
-        'Tests finaux de délivrabilité',
-        'Activation de la première campagne',
-        'Monitoring temps réel des performances'
+        'Construction des workflows dans n8n/Make',
+        'Configuration des intégrations API',
+        'Développement des logiques métier',
+        'Tests unitaires de chaque composant'
       ],
       EN: [
-        'Final deliverability tests',
-        'First campaign activation',
-        'Real-time performance monitoring'
+        'Building workflows in n8n/Make',
+        'API integration configuration',
+        'Business logic development',
+        'Unit testing of each component'
       ]
     },
     deliverables: {
       FR: [
-        'Campagne multicanale lancée',
-        'Dashboard de suivi actif'
+        'Workflows fonctionnels en environnement test',
+        'Documentation technique',
+        'Rapports de tests'
       ],
       EN: [
-        'Multi-channel campaign launched',
-        'Active tracking dashboard'
+        'Functional workflows in test environment',
+        'Technical documentation',
+        'Test reports'
       ]
     }
   },
   {
     id: 4,
-    name: { FR: 'Apprentissage & Scale', EN: 'Learning & Scale' },
-    startWeek: 5,
-    duration: 3,
+    name: { FR: 'Déploiement', EN: 'Deployment' },
+    startWeek: 3,
+    duration: 2,
     icon: TrendingUp,
     color: '#10B981',
     description: {
-      FR: 'Optimisation continue et montée en volume progressive',
-      EN: 'Continuous optimization and progressive volume increase'
+      FR: 'Mise en production et formation de votre équipe',
+      EN: 'Production deployment and team training'
     },
     activities: {
       FR: [
-        'Analyse continue et A/B testing',
-        'Augmentation progressive du volume',
-        'Campagnes LinkedIn complémentaires'
+        'Migration vers l\'environnement de production',
+        'Tests d\'intégration end-to-end',
+        'Formation de votre équipe',
+        'Mise en place du monitoring'
       ],
       EN: [
-        'Continuous analysis and A/B testing',
-        'Progressive volume increase',
-        'Complementary LinkedIn campaigns'
+        'Migration to production environment',
+        'End-to-end integration testing',
+        'Team training',
+        'Monitoring setup'
       ]
     },
     deliverables: {
       FR: [
-        'Rapports hebdomadaires détaillés',
-        'Base de contacts enrichie et qualifiée'
+        'Automatisations en production',
+        'Guide utilisateur',
+        'Tableau de bord de monitoring',
+        'Équipe formée et autonome'
       ],
       EN: [
-        'Detailed weekly reports',
-        'Enriched and qualified contact database'
+        'Automations in production',
+        'User guide',
+        'Monitoring dashboard',
+        'Trained and autonomous team'
       ]
     }
   },
   {
     id: 5,
     name: { FR: 'Optimisation', EN: 'Optimization' },
-    startWeek: 8,
+    startWeek: 4,
     duration: 2,
     isOpenEnded: true,
     icon: Settings,
     color: '#F59E0B',
     description: {
-      FR: 'Analyse approfondie et amélioration continue des performances',
-      EN: 'In-depth analysis and continuous performance improvement'
+      FR: 'Analyse des performances et amélioration continue',
+      EN: 'Performance analysis and continuous improvement'
     },
     activities: {
       FR: [
-        'Analyse approfondie et identification des gagnants',
-        'Optimisation continue des séquences et ciblage',
-        'Stratégie LinkedIn multicanale affinée'
+        'Analyse des performances réelles',
+        'Ajustements et optimisations',
+        'Identification de nouvelles automatisations',
+        'Plan de scaling long terme'
       ],
       EN: [
-        'In-depth analysis and winner identification',
-        'Continuous optimization of sequences and targeting',
-        'Refined multi-channel LinkedIn strategy'
+        'Analysis of real performance',
+        'Adjustments and optimizations',
+        'Identification of new automations',
+        'Long-term scaling plan'
       ]
     },
     deliverables: {
       FR: [
-        'Playbook des séquences optimisées',
-        'Plan de scaling long terme'
+        'Rapport de performance',
+        'Recommandations d\'optimisation',
+        'Plan d\'évolution à 6 mois'
       ],
       EN: [
-        'Optimized sequences playbook',
-        'Long-term scaling plan'
+        'Performance report',
+        'Optimization recommendations',
+        '6-month evolution plan'
       ]
     }
   }
@@ -202,14 +222,14 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
   const [hoveredPhase, setHoveredPhase] = useState<number | null>(null);
 
   const content = {
-    title: { FR: 'Votre parcours avec Sparkflow', EN: 'Your Journey with Sparkflow' },
+    title: { FR: 'Votre parcours avec Sparkflow', EN: 'Your journey with Sparkflow' },
     subtitle: {
-      FR: 'Un programme de 9 semaines pour révolutionner votre prospection B2B',
-      EN: 'A 9-week program to revolutionize your B2B prospecting'
+      FR: 'Un programme en 5 étapes pour automatiser vos processus et libérer votre potentiel',
+      EN: 'A 5-step program to automate your processes and unlock your potential'
     },
     description: {
-      FR: 'Une roadmap claire et structurée pour passer de zéro à un pipeline de prospects qualifiés, avec optimisation continue',
-      EN: 'A clear and structured roadmap to go from zero to a qualified prospect pipeline, with continuous optimization'
+      FR: 'Une roadmap claire et structurée pour transformer vos processus manuels en automatisations performantes',
+      EN: 'A clear and structured roadmap to transform your manual processes into high-performing automations'
     },
     weekLabel: { FR: 'Semaine', EN: 'Week' },
     activitiesLabel: { FR: 'Ce que nous faisons', EN: 'What we do' },
@@ -219,7 +239,7 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
   };
 
   const getWeekDisplay = (week: number) => {
-    if (week === 9) return '9+';
+    if (week === 5) return '5+';
     return week.toString();
   };
 
@@ -269,10 +289,10 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="grid grid-cols-10 gap-2 mb-8"
+            className="grid grid-cols-6 gap-2 mb-8"
           >
             <div className="text-sm font-semibold text-text-muted"></div>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((week) => (
+            {[1, 2, 3, 4, 5].map((week) => (
               <div key={week} className="text-center">
                 <div className="text-xs text-text-muted mb-1">{content.weekLabel[lang]}</div>
                 <div className="text-sm font-bold text-text">{getWeekDisplay(week)}</div>
@@ -294,7 +314,7 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="grid grid-cols-10 gap-2 items-center"
+                  className="grid grid-cols-6 gap-2 items-center"
                 >
                   {/* Phase label */}
                   <div className="flex items-center gap-2">
@@ -310,11 +330,11 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
                   </div>
 
                   {/* Timeline bar */}
-                  <div className="col-span-9 relative">
+                  <div className="col-span-5 relative">
                     <div className="relative h-20 flex items-center">
                       {/* Background grid */}
-                      <div className="absolute inset-0 grid grid-cols-9 gap-2">
-                        {[...Array(9)].map((_, i) => (
+                      <div className="absolute inset-0 grid grid-cols-5 gap-2">
+                        {[...Array(5)].map((_, i) => (
                           <div key={i} className="border-l border-border/30"></div>
                         ))}
                       </div>
@@ -327,8 +347,8 @@ export default function ClientRoadmap({ lang }: RoadmapProps) {
                         className="absolute rounded-lg shadow-lg border-2 border-white overflow-hidden cursor-pointer"
                         style={{
                           backgroundColor: phase.color,
-                          left: `${((phase.startWeek - 1) / 9) * 100}%`,
-                          width: `${(phase.duration / 9) * 100}%`,
+                          left: `${((phase.startWeek - 1) / 5) * 100}%`,
+                          width: `${(phase.duration / 5) * 100}%`,
                           height: isActive ? '70px' : '56px',
                           top: isActive ? '0px' : '7px'
                         }}

@@ -7,53 +7,50 @@ interface ROICalculatorProps {
   lang: Lang;
 }
 
-type Plan = 'accelerator' | 'growth';
+type Plan = 'starter' | 'business';
 
 export default function ROICalculator({ lang }: ROICalculatorProps) {
-  const [prospects, setProspects] = useState(1000);
-  const [replyRate, setReplyRate] = useState(6);
-  const [meetingRate, setMeetingRate] = useState(50);
-  const [closeRate, setCloseRate] = useState(20);
-  const [dealValue, setDealValue] = useState(5000);
-  const [plan, setPlan] = useState<Plan>('growth');
+  const [plan, setPlan] = useState<Plan>('starter');
+  const [employees, setEmployees] = useState(5);
+  const [hoursSaved, setHoursSaved] = useState(5);
+  const [hourlyCost, setHourlyCost] = useState(35);
+  const [months, setMonths] = useState(6);
 
   const planPrices: Record<Plan, number> = {
-    accelerator: 1500,
-    growth: 2500,
+    starter: 750,
+    business: 1450,
   };
 
   const planLabels: Record<Plan, { FR: string; EN: string }> = {
-    accelerator: { FR: 'Pipeline Accelerator, 1 500€/mois', EN: 'Pipeline Accelerator, €1,500/mo' },
-    growth: { FR: 'Growth Engine, 2 500€/mois', EN: 'Growth Engine, €2,500/mo' },
+    starter: { FR: 'Starter (750€/mois)', EN: 'Starter (€750/mo)' },
+    business: { FR: 'Business (1 450€/mois)', EN: 'Business (€1,450/mo)' },
   };
 
   const content = {
     title: { FR: 'Calculateur de ROI', EN: 'ROI Calculator' },
     subtitle: {
-      FR: 'Estimez le retour sur investissement réel de votre stratégie d\'outbound avec Sparkflow',
-      EN: 'Estimate the real ROI of your outbound strategy with Sparkflow'
+      FR: 'Estimez le retour sur investissement réel de vos automatisations avec Sparkflow',
+      EN: 'Estimate the real ROI of your automations with Sparkflow'
     },
     disclaimer: {
-      FR: 'Les résultats sont des estimations basées sur les moyennes du marché. Votre ROI réel dépendra de nombreux facteurs : qualité de votre offre, pertinence du ciblage, qualité des messages, timing, et contexte de marché.',
-      EN: 'Results are estimates based on market averages. Your actual ROI will depend on many factors: offer quality, targeting relevance, message quality, timing, and market context.'
+      FR: 'Ces résultats sont des estimations basées sur les données fournies. Le ROI réel dépend de la complexité de vos processus et du nombre d\'automatisations déployées.',
+      EN: 'These results are estimates based on the data provided. Actual ROI depends on your process complexity and the number of automations deployed.'
     },
     inputs: {
-      prospects: { FR: 'Prospects contactés par mois', EN: 'Prospects contacted per month' },
-      replyRate: { FR: 'Taux de réponse estimé (%)', EN: 'Estimated reply rate (%)' },
-      meetingRate: { FR: 'Réponses → RDV (%)', EN: 'Replies → Meetings (%)' },
-      closeRate: { FR: 'RDV → Clients (%)', EN: 'Meetings → Clients (%)' },
-      dealValue: { FR: 'Valeur moyenne d\'un client (€)', EN: 'Average deal value (€)' },
       plan: { FR: 'Formule Sparkflow', EN: 'Sparkflow plan' },
+      employees: { FR: 'Nombre d\'employés concernés', EN: 'Number of affected employees' },
+      hoursSaved: { FR: 'Heures manuelles économisées par employé/semaine', EN: 'Manual hours saved per employee/week' },
+      hourlyCost: { FR: 'Coût horaire moyen d\'un employé (€)', EN: 'Average hourly employee cost (€)' },
+      months: { FR: 'Nombre de mois', EN: 'Number of months' },
     },
     results: {
-      title: { FR: 'Résultats estimés par mois', EN: 'Estimated monthly results' },
-      replies: { FR: 'Réponses positives', EN: 'Positive replies' },
-      meetings: { FR: 'Rendez-vous qualifiés', EN: 'Qualified meetings' },
-      clients: { FR: 'Nouveaux clients', EN: 'New clients' },
-      revenue: { FR: 'Revenu potentiel généré', EN: 'Potential revenue generated' },
-      investment: { FR: 'Investissement Sparkflow', EN: 'Sparkflow investment' },
-      netProfit: { FR: 'Bénéfice net estimé', EN: 'Estimated net profit' },
-      roiMultiple: { FR: 'Retour sur investissement', EN: 'Return on investment' },
+      title: { FR: 'Résultats estimés', EN: 'Estimated results' },
+      hoursSavedMonth: { FR: 'Heures économisées/mois', EN: 'Hours saved/month' },
+      monthlySavings: { FR: 'Économie mensuelle', EN: 'Monthly savings' },
+      totalInvestment: { FR: 'Investissement total', EN: 'Total investment' },
+      totalSavings: { FR: 'Économie totale', EN: 'Total savings' },
+      netROI: { FR: 'ROI net', EN: 'Net ROI' },
+      roiMultiple: { FR: 'ROI multiple', EN: 'ROI multiple' },
       ctaMessage: {
         FR: 'Envie de connaître votre ROI réel ? Réservez un appel pour obtenir une estimation personnalisée.',
         EN: 'Want to know your real ROI? Book a call to get a personalized estimate.'
@@ -63,23 +60,17 @@ export default function ROICalculator({ lang }: ROICalculatorProps) {
         EN: 'Book a meeting'
       }
     },
-    ranges: {
-      replyRate: { FR: 'Moyenne marché : 3-10%', EN: 'Market average: 3-10%' },
-      meetingRate: { FR: 'Moyenne marché : 30-70%', EN: 'Market average: 30-70%' },
-      closeRate: { FR: 'Moyenne marché : 10-30%', EN: 'Market average: 10-30%' },
-    },
     parametersTitle: { FR: 'Vos paramètres', EN: 'Your parameters' },
     importantNote: { FR: 'Note importante', EN: 'Important note' }
   };
 
   // Calculs
-  const replies = Math.round(prospects * (replyRate / 100));
-  const meetings = Math.round(replies * (meetingRate / 100));
-  const clients = Math.round(meetings * (closeRate / 100));
-  const revenue = clients * dealValue;
-  const investment = planPrices[plan];
-  const netProfit = revenue - investment;
-  const roiMultiple = investment > 0 ? revenue / investment : 0;
+  const totalHoursSavedPerMonth = Math.round(employees * hoursSaved * 4.33);
+  const monthlySavings = Math.round(totalHoursSavedPerMonth * hourlyCost);
+  const totalInvestment = planPrices[plan] * months;
+  const totalSavings = monthlySavings * months;
+  const netROI = totalSavings - totalInvestment;
+  const roiMultiple = totalInvestment > 0 ? totalSavings / totalInvestment : 0;
 
   return (
     <section id="roi-calculator" className="py-24 lg:py-32 px-6 bg-white">
@@ -120,7 +111,7 @@ export default function ROICalculator({ lang }: ROICalculatorProps) {
                   {content.inputs.plan[lang]}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
-                  {(['accelerator', 'growth'] as Plan[]).map((p) => (
+                  {(['starter', 'business'] as Plan[]).map((p) => (
                     <button
                       key={p}
                       onClick={() => setPlan(p)}
@@ -136,97 +127,72 @@ export default function ROICalculator({ lang }: ROICalculatorProps) {
                 </div>
               </div>
 
-              {/* Prospects */}
+              {/* Employees */}
               <div>
                 <label className="block text-sm font-medium text-text mb-2">
-                  {content.inputs.prospects[lang]}
-                </label>
-                <input
-                  type="range"
-                  min="100"
-                  max="5000"
-                  step="100"
-                  value={prospects}
-                  onChange={(e) => setProspects(Number(e.target.value))}
-                  className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-spark"
-                />
-                <div className="text-right text-2xl font-bold text-spark mt-2">{prospects.toLocaleString()}</div>
-              </div>
-
-              {/* Reply Rate */}
-              <div>
-                <label className="block text-sm font-medium text-text mb-2">
-                  {content.inputs.replyRate[lang]}
+                  {content.inputs.employees[lang]}
                 </label>
                 <input
                   type="range"
                   min="1"
-                  max="15"
-                  step="0.5"
-                  value={replyRate}
-                  onChange={(e) => setReplyRate(Number(e.target.value))}
+                  max="50"
+                  step="1"
+                  value={employees}
+                  onChange={(e) => setEmployees(Number(e.target.value))}
                   className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-spark"
                 />
-                <div className="flex justify-between items-center mt-2">
-                  <span className="text-xs text-text-muted">{content.ranges.replyRate[lang]}</span>
-                  <span className="text-2xl font-bold text-spark">{replyRate}%</span>
-                </div>
+                <div className="text-right text-2xl font-bold text-spark mt-2">{employees}</div>
               </div>
 
-              {/* Meeting Rate */}
+              {/* Hours saved per employee/week */}
               <div>
                 <label className="block text-sm font-medium text-text mb-2">
-                  {content.inputs.meetingRate[lang]}
+                  {content.inputs.hoursSaved[lang]}
                 </label>
                 <input
                   type="range"
-                  min="10"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value={hoursSaved}
+                  onChange={(e) => setHoursSaved(Number(e.target.value))}
+                  className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-spark"
+                />
+                <div className="text-right text-2xl font-bold text-spark mt-2">{hoursSaved}h</div>
+              </div>
+
+              {/* Hourly cost */}
+              <div>
+                <label className="block text-sm font-medium text-text mb-2">
+                  {content.inputs.hourlyCost[lang]}
+                </label>
+                <input
+                  type="range"
+                  min="15"
                   max="100"
                   step="5"
-                  value={meetingRate}
-                  onChange={(e) => setMeetingRate(Number(e.target.value))}
+                  value={hourlyCost}
+                  onChange={(e) => setHourlyCost(Number(e.target.value))}
                   className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-spark"
                 />
-                <div className="flex justify-between items-center mt-2">
-                  <span className="text-xs text-text-muted">{content.ranges.meetingRate[lang]}</span>
-                  <span className="text-2xl font-bold text-spark">{meetingRate}%</span>
-                </div>
+                <div className="text-right text-2xl font-bold text-spark mt-2">{hourlyCost}€</div>
               </div>
 
-              {/* Close Rate */}
+              {/* Months */}
               <div>
                 <label className="block text-sm font-medium text-text mb-2">
-                  {content.inputs.closeRate[lang]}
+                  {content.inputs.months[lang]}
                 </label>
                 <input
                   type="range"
-                  min="5"
-                  max="50"
-                  step="5"
-                  value={closeRate}
-                  onChange={(e) => setCloseRate(Number(e.target.value))}
+                  min="1"
+                  max="12"
+                  step="1"
+                  value={months}
+                  onChange={(e) => setMonths(Number(e.target.value))}
                   className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-spark"
                 />
-                <div className="flex justify-between items-center mt-2">
-                  <span className="text-xs text-text-muted">{content.ranges.closeRate[lang]}</span>
-                  <span className="text-2xl font-bold text-spark">{closeRate}%</span>
-                </div>
-              </div>
-
-              {/* Deal Value */}
-              <div>
-                <label className="block text-sm font-medium text-text mb-2">
-                  {content.inputs.dealValue[lang]}
-                </label>
-                <input
-                  type="number"
-                  min="500"
-                  max="100000"
-                  step="500"
-                  value={dealValue}
-                  onChange={(e) => setDealValue(Number(e.target.value))}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-white text-text font-bold text-xl focus:outline-none focus:ring-2 focus:ring-spark"
-                />
+                <div className="text-right text-2xl font-bold text-spark mt-2">{months}</div>
               </div>
             </div>
           </motion.div>
@@ -244,31 +210,27 @@ export default function ROICalculator({ lang }: ROICalculatorProps) {
             </h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.replies[lang]}</span>
-                <span className="text-2xl font-bold">{replies}</span>
+                <span className="text-white/80 text-sm">{content.results.hoursSavedMonth[lang]}</span>
+                <span className="text-2xl font-bold">{totalHoursSavedPerMonth.toLocaleString()}h</span>
               </div>
               <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.meetings[lang]}</span>
-                <span className="text-2xl font-bold">{meetings}</span>
+                <span className="text-white/80 text-sm">{content.results.monthlySavings[lang]}</span>
+                <span className="text-2xl font-bold">{monthlySavings.toLocaleString()}€</span>
               </div>
               <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.clients[lang]}</span>
-                <span className="text-2xl font-bold">{clients}</span>
+                <span className="text-white/80 text-sm">{content.results.totalInvestment[lang]}</span>
+                <span className="text-2xl font-bold">-{totalInvestment.toLocaleString()}€</span>
               </div>
               <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.revenue[lang]}</span>
-                <span className="text-2xl font-bold">{revenue.toLocaleString()}€</span>
+                <span className="text-white/80 text-sm">{content.results.totalSavings[lang]}</span>
+                <span className="text-2xl font-bold">{totalSavings.toLocaleString()}€</span>
               </div>
 
-              {/* Investment & ROI */}
+              {/* Net ROI & Multiple */}
               <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.investment[lang]}</span>
-                <span className="text-2xl font-bold">-{investment.toLocaleString()}€</span>
-              </div>
-              <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                <span className="text-white/80 text-sm">{content.results.netProfit[lang]}</span>
-                <span className={`text-2xl font-bold ${netProfit >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>
-                  {netProfit >= 0 ? '+' : ''}{netProfit.toLocaleString()}€
+                <span className="text-white/80 text-sm">{content.results.netROI[lang]}</span>
+                <span className={`text-2xl font-bold ${netROI >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>
+                  {netROI >= 0 ? '+' : ''}{netROI.toLocaleString()}€
                 </span>
               </div>
               <div className="flex justify-between items-center pb-4">

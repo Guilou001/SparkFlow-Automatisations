@@ -9,21 +9,21 @@ const content = {
     items: [
       {
         quote:
-          "Dès le premier mois, nous avons signé notre premier contrat grâce aux leads générés. Guillaume a mis en place un pipeline incroyablement robuste et fiable.",
+          "Sparkflow a automatisé notre onboarding client de A à Z. Ce qui prenait 4 heures par nouveau client se fait maintenant en 15 minutes, automatiquement. L'impact sur notre productivité est énorme.",
         author: 'Patrick B.',
         role: 'CEO, SaaS Tech',
         rating: 5,
       },
       {
         quote:
-          "Une approche data-driven impressionnante. Notre délivrabilité était désastreuse, il l'a réparée et a généré 45 rendez-vous en 30 jours. Le ROI est indiscutable.",
+          "Nous perdions 25 heures par semaine en tâches manuelles de reporting. Guillaume a mis en place des dashboards automatisés qui se mettent à jour en temps réel. Le ROI a été visible dès la première semaine.",
         author: 'Sophie T.',
-        role: 'VP Sales, Agency',
+        role: 'VP Operations, Agency',
         rating: 5,
       },
       {
         quote:
-          "Ce n'est pas qu'un outil d'envoi, c'est une vraie stratégie Go-To-Market. Les messages LinkedIn sont tellement bien ciblés qu'ils ne paraissent jamais automatisés.",
+          "Ce n'est pas juste de l'automatisation technique, c'est une vraie compréhension de nos processus métier. Les workflows sont intelligents, fiables, et notre équipe les a adoptés immédiatement.",
         author: 'Marc L.',
         role: 'Fondateur, Cabinet de Conseil',
         rating: 5,
@@ -36,21 +36,21 @@ const content = {
     items: [
       {
         quote:
-          'In the first month, we signed our first contract from the generated leads. Guillaume built an incredibly robust and reliable pipeline.',
+          'Sparkflow automated our client onboarding from A to Z. What used to take 4 hours per new client now happens in 15 minutes, automatically. The impact on our productivity is huge.',
         author: 'Patrick B.',
         role: 'CEO, SaaS Tech',
         rating: 5,
       },
       {
         quote:
-          'An impressive data-driven approach. Our deliverability was disastrous, he fixed it and generated 45 meetings in 30 days. The ROI is undeniable.',
+          'We were losing 25 hours per week on manual reporting tasks. Guillaume set up automated dashboards that update in real time. The ROI was visible from the first week.',
         author: 'Sophie T.',
-        role: 'VP Sales, Agency',
+        role: 'VP Operations, Agency',
         rating: 5,
       },
       {
         quote:
-          "It's not just a sending tool, it's a real Go-To-Market strategy. The LinkedIn messages are so well-targeted they never feel automated.",
+          "It's not just technical automation, it's a real understanding of our business processes. The workflows are smart, reliable, and our team adopted them immediately.",
         author: 'Marc L.',
         role: 'Founder, Consulting',
         rating: 5,
