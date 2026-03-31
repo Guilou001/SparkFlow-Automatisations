@@ -2,153 +2,108 @@
 
 ## Projet
 
-Landing page pour **Sparkflow**, agence d'automatisation sur mesure et integration IA.
-Depot GitHub public : `Guilou001/SparkFlow-Automatisations` | Branche principale : `main`
+Landing page B2B pour **Sparkflow**, agence d'automatisation sur mesure et intégration IA.
+Repo : `Guilou001/SparkFlow-Automatisations` | Branche : `main` | URL live : https://sparkflow-landing.vercel.app
 
-## Deploiement — REGLE OBLIGATOIRE
+## Déploiement — IMPORTANT
 
-Le site est deploye automatiquement sur **Vercel** via le push sur `main`.
-**Apres CHAQUE modification de code**, executer immediatement :
+Le site est déployé automatiquement sur **Vercel** à chaque push sur `main`.
+**Après CHAQUE modification de code**, exécuter immédiatement :
 
 ```bash
-git add .
-git commit -m "<description courte et claire du changement>"
+git add <fichiers modifiés>
+git commit -m "<description courte>"
 git push origin main
 ```
 
-Ne jamais regrouper plusieurs modifications sans push. Un changement = un commit + push.
-Cela garantit que Vercel deploie automatiquement chaque modification.
-
-## Stack technique
-
-| Outil            | Version | Role                        |
-|------------------|---------|-----------------------------|
-| React            | 19.2    | Framework UI                |
-| TypeScript       | ~5.9    | Typage statique             |
-| Vite             | 7.3     | Bundler & serveur dev       |
-| Tailwind CSS     | 4.2     | Styles (utility-first)      |
-| Framer Motion    | 12.34   | Animations                  |
-| Lucide React     | 0.575   | Icones                      |
-| react-slick      | 0.31    | Carrousel                   |
-| react-fast-marquee | 1.6   | Defilement horizontal       |
-| clsx + tailwind-merge | -  | Gestion conditionnelle des classes |
+Un changement = un commit + push. Ne jamais regrouper.
 
 ## Commandes
 
 ```bash
-npm run dev      # Serveur de dev (smart: verifie port, tue zombies, fallback auto)
-npm run dev:raw  # Vite brut sans vérifications
-npm run build    # TypeScript check + build production (tsc -b && vite build)
-npm run lint     # ESLint
-npm run preview  # Preview du build de production
+npm run dev       # Smart dev server (port 5174, tue zombies, fallback auto)
+npm run dev:raw   # Vite brut sans vérifications
+npm run build     # tsc -b && vite build && prerender SEO meta tags
+npm run lint      # ESLint 9 flat config
+npm run preview   # Preview du build production
 ```
 
-### Serveur de dev (scripts/dev.mjs)
+## Stack
 
-Le script `npm run dev` fait automatiquement :
-1. Verifie si le port 5174 est libre
-2. Si occupe par un process zombie Vite/Node → le tue proprement (SIGTERM puis SIGKILL)
-3. Si occupe par un autre process → essaye le port suivant (5175, 5176...)
-4. Lance Vite sur le port libre trouve
-5. Intercepte SIGINT/SIGTERM pour un shutdown propre sans zombies
-
-Port par defaut : **5174** (pour eviter les collisions avec le port Vite standard 5173)
+React 19 + TypeScript strict + Vite 7 + Tailwind CSS v4 + Framer Motion 12
+Pas de state management externe — `useState` local uniquement.
 
 ## Architecture
 
-SPA React avec React Router. Routes : `/`, `/roi`, `/automations`, `/training`, `/blog`, `/legal`, `/privacy`.
+SPA React Router v7. Routes : `/`, `/roi`, `/automations`, `/training`, `/blog`, `/legal`, `/privacy`.
+Les routes secondaires sont lazy-loaded (`React.lazy`).
 
 ```
 src/
-  App.tsx              # Routeur principal (React Router + lang + SEO)
-  main.tsx             # Point d'entree React
-  index.css            # Theme Tailwind v4 (variables CSS)
-  components/
-    Navbar.tsx          # Navigation sticky + menu mobile + toggle langue
-    Hero.tsx            # Section hero avec stats automatisation
-    SocialProof.tsx     # Bandeau logos clients (marquee)
-    Comparison.tsx      # 6 differenciateurs automatisation
-    Pipeline.tsx        # Pipeline d'automatisation en 4 etapes + funnel impact
-    ClientRoadmap.tsx   # Parcours client 5 semaines (timeline interactive)
-    Offers.tsx          # Grille tarifaire (Starter 750€, Business 1450€, Enterprise)
-    Features.tsx        # Differenciateurs
-    Founder.tsx         # Bio fondateur
-    Testimonials.tsx    # Temoignages clients automatisation
-    FAQ.tsx             # Accordeon FAQ automatisation
-    Footer.tsx          # Footer + CTA
-    ROICalculator.tsx   # Calculateur ROI automatisation (heures economisees)
-    TechStack.tsx       # 9 etudes de cas avec filtrage par categorie
-    Training.tsx        # Formations IA & Automatisation
-    Blog.tsx            # Articles
-    CalBooking.tsx      # Reservation Cal.com
-    LegalNotice.tsx     # Mentions legales
-    PrivacyPolicy.tsx   # Politique de confidentialite
+  App.tsx           # Routeur + lang toggle + SEO (React Helmet Async)
+  main.tsx          # Point d'entrée
+  index.css         # Design tokens Tailwind v4 (@theme)
+  components/       # 1 composant = 1 fichier
 scripts/
-  dev.mjs              # Smart dev server (port check + zombie killer)
-  prerender-meta.mjs   # Pre-rendu SEO des meta tags par route
-public/                # Images statiques (logos, phases, profil)
+  dev.mjs           # Smart dev server (port check + zombie killer)
+  prerender-meta.mjs # Pré-rendu SEO meta tags par route (post-build)
+public/             # Assets statiques (logos, images, sitemap, robots.txt)
 ```
 
-## Patterns et conventions
+## Règles critiques
 
-### Bilingue FR/EN
+### Bilingue FR/EN — TOUJOURS maintenir les deux langues
 
-Chaque composant definit un objet `content` avec cles `FR` et `EN`. La langue est passee en prop `lang: 'FR' | 'EN'` depuis App.tsx.
+Chaque composant texte utilise un objet `content` avec clés `FR` et `EN`.
+La langue est passée en prop `lang: 'FR' | 'EN'` depuis App.tsx.
 
 ```typescript
-type Lang = 'FR' | 'EN';
 const content = {
-  FR: { title: '...', description: '...' },
-  EN: { title: '...', description: '...' },
+  FR: { title: '...', subtitle: '...' },
+  EN: { title: '...', subtitle: '...' },
 };
 // Usage : content[lang].title
 ```
 
-**Toujours maintenir les deux langues** lors de l'ajout ou la modification de contenu.
-
-### Animations (Framer Motion)
-
-- Animations declenchees au scroll : `whileInView` avec `viewport={{ once: true }}`
-- Animations d'entree : `initial` + `animate` avec transitions staggered
-- Pattern standard : `initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}`
+**Toute modification de texte DOIT être faite dans les deux langues.**
 
 ### Styles
 
-- **Utility-first** avec Tailwind CSS v4
-- **Mobile-first** : commencer par le mobile, ajouter les breakpoints (`sm:`, `md:`, `lg:`, `xl:`)
-- Utiliser `clsx()` et `twMerge()` pour les classes conditionnelles
-- Pas de CSS modules ni styled-components
+- Tailwind CSS v4 utility-first, **mobile-first** (breakpoints : `sm:`, `md:`, `lg:`, `xl:`)
+- Classes conditionnelles : `clsx()` + `twMerge()`
+- Design tokens définis dans `index.css` via `@theme` (couleurs `spark`, `navy`, `surface`, etc.)
+- Pas de CSS modules, pas de styled-components
 
-### Design system (index.css)
+### Animations (Framer Motion)
 
-| Token CSS              | Valeur                       | Usage               |
-|------------------------|------------------------------|----------------------|
-| `--color-spark`        | `#EA580C`                    | Orange principal     |
-| `--color-spark-hover`  | `#C2410C`                    | Orange hover         |
-| `--color-spark-light`  | `#FFF7ED`                    | Fond orange clair    |
-| `--color-navy`         | `#0F172A`                    | Bleu fonce           |
-| `--color-navy-light`   | `#1E293B`                    | Bleu fonce secondaire|
-| `--color-surface`      | `#F8FAFC`                    | Fond de surface      |
-| `--color-text`         | `#0F172A`                    | Texte principal      |
-| `--color-text-muted`   | `#64748B`                    | Texte secondaire     |
-| `--color-border`       | `#E2E8F0`                    | Bordures             |
-| `--font-sans`          | `Inter, ui-sans-serif, ...`  | Police principale    |
+- Scroll-triggered : `whileInView` avec `viewport={{ once: true }}`
+- Pattern d'entrée : `initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}`
+- Transitions staggered pour les listes
 
-Classes Tailwind correspondantes : `text-spark`, `bg-navy`, `text-text-muted`, etc.
+### TypeScript
 
-### Composants interactifs
+- `strict: true` — pas de `any`, typage explicite obligatoire
+- Props texte : toujours inclure `lang: Lang`
+- Images statiques dans `public/`, jamais dans `src/`
 
-- **Offers.tsx** : Switcher devise (EUR/USD/CAD) avec taux de conversion + toggle mensuel/annuel (-20%)
-- **ROICalculator.tsx** : Sliders avec calcul ROI basé sur heures économisées
-- **Pipeline.tsx** : Pipeline automatisation en 4 étapes + funnel impact
-- **TechStack.tsx** : 9 etudes de cas avec filtrage par categorie (Sales, Marketing, HR, Finance, Operations)
+## SEO & Analytics
 
-## Regles de code
+- **React Helmet Async** : meta tags dynamiques par route et par langue (hreflang)
+- **Prerender** : `scripts/prerender-meta.mjs` génère des `index.html` avec meta tags pour chaque route (crawlers non-JS)
+- **Schema.org** : structured data ProfessionalService + WebSite dans `index.html`
+- **Umami** : analytics privacy-first (pas de cookies, RGPD + Loi 25 conforme)
+- **HubSpot** : CRM + tracking leads
+- **Vercel Analytics** : Core Web Vitals
 
-- TypeScript strict (`strict: true` dans tsconfig)
-- Pas de state management externe — `useState` local uniquement
-- Pas de `any` — typer explicitement
-- ESLint 9 flat config avec plugins TS + React
-- Un composant = un fichier dans `src/components/`
-- Les props incluent toujours `lang: Lang` pour les composants avec du texte
-- Les images statiques vont dans `public/`
+## Sécurité
+
+CSP et headers de sécurité configurés dans `vercel.json`. Si tu ajoutes un script ou iframe externe, **mets à jour la CSP** dans `vercel.json`.
+
+## Gotchas
+
+- Le port dev est **5174** (pas 5173) pour éviter les collisions
+- `npm run build` inclut un post-step de prerender SEO — ne pas sauter cette étape
+- Le fichier `Comparison.backup.tsx` est un backup, ne pas le modifier
+- Les taux de conversion devise dans `Offers.tsx` sont hardcodés (EUR/USD/CAD)
+- HubSpot ID : `343111040` — ne pas changer sans vérification
+- Umami Website ID : `3b265452-06c1-4813-afdf-eb101b0bcf85`
