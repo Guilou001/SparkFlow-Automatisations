@@ -5,9 +5,7 @@ import type { Lang } from '../App';
 
 const tools = [
   { name: 'n8n', logo: '/logo-n8n.png', desc: { FR: 'Orchestration de workflows', EN: 'Workflow orchestration' } },
-  { name: 'Make', logo: '/logo-make.png', desc: { FR: 'Automatisation no-code', EN: 'No-code automation' } },
   { name: 'Claude AI', logo: '/logo-claude.webp', desc: { FR: 'Intelligence artificielle', EN: 'Artificial intelligence' } },
-  { name: 'Zapier', logo: '/logo-zapier.png', desc: { FR: 'Intégrations 500+ outils', EN: '500+ tool integrations' } },
 ];
 
 type Category = 'all' | 'marketing' | 'sales' | 'hr' | 'finance' | 'legal' | 'operations';
@@ -26,9 +24,7 @@ interface CaseStudy {
 
 const toolLogos: Record<string, string> = {
   'n8n': '/logo-n8n.png',
-  'Make': '/logo-make.png',
   'Claude AI': '/logo-claude.webp',
-  'Zapier': '/logo-zapier.png',
   'HubSpot': '/logo-hubspot.png',
   'Google Workspace': '/logo-google-workspace.png',
   'Slack': '/logo-slack.png',
@@ -168,13 +164,13 @@ const projects: Record<Lang, CaseStudy[]> = {
       title: 'Pipeline de contenu automatisé pour coach business',
       tagline: 'Un brief de 5 min génère articles, posts sociaux et newsletters — publié automatiquement sur tous vos canaux',
       challenge: 'Un coach business avec 15K abonnés LinkedIn passait 15h/semaine à créer du contenu : rédaction d\'articles de blog, adaptation pour les réseaux sociaux, préparation de la newsletter hebdomadaire. La qualité était bonne mais la fréquence irrégulière — 2 posts/semaine au lieu des 5 recommandés. Résultat : une visibilité plafonnée et des opportunités manquées.',
-      tools: ['Make', 'Claude AI', 'Buffer', 'Notion'],
+      tools: ['n8n', 'Claude AI', 'Buffer', 'Notion'],
       result: '-75% du temps de création',
       resultSub: '15h → 3h/semaine, publication x3 (de 2 à 6 posts/semaine)',
       roadmap: [
         { step: 'Audit de la stratégie de contenu', detail: 'Analyse des 50 meilleurs posts (engagement, conversions), identification des piliers de contenu, des formats performants et du ton de voix unique. Création d\'un guide de style IA calibré sur la voix du client.' },
         { step: 'Pipeline de génération IA', detail: 'Configuration de Claude AI avec des prompts optimisés pour chaque format : article long (1500 mots), post LinkedIn (hook + valeur + CTA), thread Twitter, newsletter. Le client entre un brief de 5 min dans Notion, l\'IA génère les brouillons en 3 formats.' },
-        { step: 'Distribution multicanale automatisée', detail: 'Workflows Make qui détectent les contenus validés dans Notion et les publient automatiquement via Buffer : LinkedIn (lundi/mercredi/vendredi), newsletter (mardi), blog (jeudi). Hashtags et visuels suggérés par l\'IA.' },
+        { step: 'Distribution multicanale automatisée', detail: 'Workflows n8n qui détectent les contenus validés dans Notion et les publient automatiquement via Buffer : LinkedIn (lundi/mercredi/vendredi), newsletter (mardi), blog (jeudi). Hashtags et visuels suggérés par l\'IA.' },
         { step: 'Optimisation et apprentissage', detail: 'Analyse hebdomadaire automatique des performances par format et sujet. Ajustement des prompts IA basé sur les posts à meilleur engagement. Tests A/B de hooks et formats.' },
       ],
       timeline: '2 semaines de setup, premiers contenus publiés dès la semaine 3',
@@ -222,7 +218,7 @@ const projects: Record<Lang, CaseStudy[]> = {
       title: 'Relance et nurturing automatisé pour cabinet de conseil',
       tagline: 'Chaque prospect reçoit la bonne relance au bon moment — personnalisée par l\'IA, sans aucune action manuelle',
       challenge: 'Un cabinet de conseil en stratégie avec un panier moyen de 15K€ perdait 40% de ses prospects qualifiés par manque de suivi. Après un premier échange prometteur, les relances étaient aléatoires : parfois trop tôt, parfois trop tard, souvent oubliées. L\'équipe passait 10h/semaine à rédiger des emails de relance génériques. Le cycle de vente moyen de 3 mois rendait le suivi manuel quasi impossible.',
-      tools: ['Make', 'Pipedrive', 'Claude AI', 'Mailchimp'],
+      tools: ['n8n', 'Pipedrive', 'Claude AI', 'Mailchimp'],
       result: '+65% de taux de conversion prospect→client',
       resultSub: 'Relance 100% automatique, cycle de vente réduit de 3 à 2 mois',
       roadmap: [
@@ -332,13 +328,13 @@ const projects: Record<Lang, CaseStudy[]> = {
       title: 'Automated content pipeline for business coach',
       tagline: 'A 5-min brief generates articles, social posts, and newsletters — automatically published across all your channels',
       challenge: 'A business coach with 15K LinkedIn followers spent 15h/week creating content: blog articles, social media adaptation, weekly newsletter preparation. Quality was good but frequency irregular — 2 posts/week instead of the recommended 5. Result: capped visibility and missed opportunities.',
-      tools: ['Make', 'Claude AI', 'Buffer', 'Notion'],
+      tools: ['n8n', 'Claude AI', 'Buffer', 'Notion'],
       result: '-75% content creation time',
       resultSub: '15h → 3h/week, publishing x3 (from 2 to 6 posts/week)',
       roadmap: [
         { step: 'Content strategy audit', detail: 'Analysis of top 50 posts (engagement, conversions), identification of content pillars, performing formats, and unique voice. Creation of an AI style guide calibrated to the client\'s voice.' },
         { step: 'AI generation pipeline', detail: 'Claude AI configuration with optimized prompts per format: long article (1500 words), LinkedIn post (hook + value + CTA), Twitter thread, newsletter. Client enters a 5-min brief in Notion, AI generates drafts in 3 formats.' },
-        { step: 'Automated multichannel distribution', detail: 'Make workflows detect validated content in Notion and auto-publish via Buffer: LinkedIn (Mon/Wed/Fri), newsletter (Tue), blog (Thu). AI-suggested hashtags and visuals.' },
+        { step: 'Automated multichannel distribution', detail: 'n8n workflows detect validated content in Notion and auto-publish via Buffer: LinkedIn (Mon/Wed/Fri), newsletter (Tue), blog (Thu). AI-suggested hashtags and visuals.' },
         { step: 'Optimization and learning', detail: 'Automatic weekly performance analysis by format and topic. AI prompt adjustments based on best-performing posts. A/B testing of hooks and formats.' },
       ],
       timeline: '2 weeks setup, first content published by week 3',
@@ -386,7 +382,7 @@ const projects: Record<Lang, CaseStudy[]> = {
       title: 'Automated follow-up and nurturing for consulting firm',
       tagline: 'Every prospect receives the right follow-up at the right time — AI-personalized, with zero manual action',
       challenge: 'A strategy consulting firm with a €15K average deal size was losing 40% of qualified prospects due to poor follow-up. After a promising first meeting, follow-ups were random: sometimes too early, sometimes too late, often forgotten. The team spent 10h/week writing generic follow-up emails. The 3-month average sales cycle made manual tracking nearly impossible.',
-      tools: ['Make', 'Pipedrive', 'Claude AI', 'Mailchimp'],
+      tools: ['n8n', 'Pipedrive', 'Claude AI', 'Mailchimp'],
       result: '+65% prospect→client conversion rate',
       resultSub: '100% automated follow-up, sales cycle reduced from 3 to 2 months',
       roadmap: [
